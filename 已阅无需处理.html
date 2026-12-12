@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<title>已阅，无需处理</title>
+<style>
+:root{
+  --face:#ece9d8;--ink:#1b1b1b;--blue:#0a246a;--blue2:#3a6ea5;--paper:#fbfaf2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#05070a;overflow:hidden;
+  font-family:Tahoma,"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#05070a;
+  max-width:1040px;margin:0 auto;box-shadow:0 0 80px rgba(0,0,0,.9)}
+button{font-family:inherit}
+.hide{display:none!important}
+
+/* ---------------- 标题页 ---------------- */
+#start{position:absolute;inset:0;z-index:60;overflow:auto;
+  background:radial-gradient(ellipse at 50% 38%,#12202c 0%,#080c11 62%,#04060a 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px 26px;text-align:center}
+#start .tag{font:11px/1 "Consolas",monospace;letter-spacing:4px;color:#5f7f93;margin-bottom:20px}
+#start h1{margin:0;font-family:"Songti SC","SimSun",serif;font-size:clamp(34px,9vw,62px);letter-spacing:.16em;
+  color:#eef4f8;text-shadow:0 0 26px rgba(120,180,220,.25);font-weight:700}
+#start .en{margin-top:12px;font:11px/1 "Consolas",monospace;letter-spacing:5px;color:#4e6b7e}
+#start .line{width:56px;height:1px;background:#33566b;margin:22px 0}
+#start .desc{font-size:13.5px;line-height:2.1;color:#95a9b8;max-width:430px}
+#start .desc b{color:#d9c79a;font-weight:400}
+#start .go{margin-top:30px;padding:11px 30px;border:1px solid #4a7f9e;background:rgba(30,70,95,.35);
+  color:#d6e8f2;font-size:13.5px;letter-spacing:3px;cursor:pointer;border-radius:2px;transition:.2s}
+#start .go:hover{background:rgba(70,140,180,.3);border-color:#7fb6d2;box-shadow:0 0 20px rgba(90,160,200,.25)}
+#start .warn{margin-top:26px;font-size:11px;line-height:1.9;color:#56707f;max-width:420px}
+#start .col{margin-top:18px;font:10.5px/1.6 "Consolas",monospace;color:#456070;letter-spacing:1px}
+
+/* ---------------- 开机 ---------------- */
+#boot{position:absolute;inset:0;z-index:55;background:#000;color:#c9cfd4;padding:26px 22px;
+  font:12px/1.95 "Consolas","Courier New",monospace;white-space:pre-wrap;overflow:auto;letter-spacing:.3px}
+#boot .k{color:#8fd7a8}#boot .d{color:#5c666e}
+#boot .cur{display:inline-block;width:7px;height:12px;background:#c9cfd4;vertical-align:-1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ---------------- 登录 ---------------- */
+#login{position:absolute;inset:0;z-index:54;background:
+  linear-gradient(140deg,#0d2b41 0%,#0a2130 55%,#061520 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#login .logo{color:#cfe4f2;font-size:13px;letter-spacing:3px;margin-bottom:4px}
+#login .logo small{display:block;font-size:9px;letter-spacing:2px;color:#5d8296;margin-top:5px}
+#login .box{width:min(330px,92vw);margin-top:26px;background:linear-gradient(180deg,#f2f0e2,#e3e0cf);
+  border:1px solid #0a246a;border-radius:7px 7px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
+#login .hdr{height:28px;display:flex;align-items:center;padding:0 9px;font-size:12px;font-weight:bold;color:#fff;
+  background:linear-gradient(180deg,#0058ee,#3a93ff 7%,#1a72e8 42%,#0054e3 100%)}
+#login .bd{padding:16px 16px 18px;font-size:12px}
+#login .row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#login .row label{width:46px;flex:0 0 46px;color:#333}
+#login input{flex:1;min-width:0;height:26px;padding:2px 7px;border:1px solid #7f9db9;font:13px "Consolas",monospace}
+#login .tip{margin-top:12px;font-size:11px;line-height:1.8;color:#6a5a2f;background:#fdf8e2;
+  border:1px dashed #d8c894;padding:8px 10px}
+#login .ft{display:flex;justify-content:flex-end;margin-top:14px}
+#login .err{color:#b52a1a;font-size:11px;margin-top:10px;min-height:15px}
+.sticky{width:min(330px,92vw);margin-top:16px;background:#f6f2c8;border:1px solid #cfc58a;color:#5a4f22;
+  font-size:11.5px;line-height:1.9;padding:10px 13px;transform:rotate(-1.2deg);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.sticky b{color:#8a6a10}
+
+/* ---------------- 桌面 ---------------- */
+#desk{position:absolute;left:0;right:0;top:0;bottom:36px;z-index:10;display:flex;flex-direction:column;
+  background:
+   radial-gradient(circle at 78% 18%,rgba(120,210,255,.16),transparent 55%),
+   linear-gradient(160deg,#0f3d5c 0%,#114b6b 42%,#0a2f45 74%,#07202f 100%)}
+#desk .grid{position:absolute;inset:0;opacity:.12;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(circle at 50% 42%,#000 18%,transparent 72%);
+  mask-image:radial-gradient(circle at 50% 42%,#000 18%,transparent 72%)}
+#desk .wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:rgba(198,230,255,.13);pointer-events:none;z-index:1;padding:0 24px}
+#desk .wm b{display:block;font-size:62px;line-height:1.1;letter-spacing:10px;text-indent:10px;font-weight:700;
+  color:rgba(220,242,255,.30);text-shadow:0 0 60px rgba(120,190,255,.35)}
+#desk .wm s{display:block;text-decoration:none;font-size:19px;letter-spacing:5px;text-indent:5px;margin-top:14px;
+  color:rgba(210,236,255,.24)}
+#desk .wm i{display:block;font:9.5px/1.6 "Consolas",monospace;letter-spacing:4px;font-style:normal;margin-top:12px;
+  color:rgba(200,230,255,.18)}
+#desk .wm u{display:block;text-decoration:none;font-size:10.5px;letter-spacing:3px;margin-top:26px;
+  color:rgba(190,225,255,.15)}
+#icons{position:relative;z-index:2;flex:1;overflow:auto;padding:10px 6px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:2px}
+.ico{width:86px;padding:7px 2px 9px;text-align:center;cursor:pointer;border:1px dashed transparent;border-radius:3px;user-select:none}
+.ico:hover{background:rgba(255,255,255,.09)}
+.ico:active{background:rgba(49,106,197,.5);border-color:rgba(255,255,255,.45)}
+.ico svg{width:34px;height:34px;display:block;margin:0 auto 4px}
+.ico span{display:block;color:#eaf5fc;font-size:11px;line-height:1.3;text-shadow:1px 1px 2px rgba(0,0,0,.9);word-break:break-all}
+.ico .bdot{position:absolute;margin-left:20px;margin-top:-2px;width:8px;height:8px;border-radius:50%;background:#e0483a;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+
+.tks .aside{display:none}
+@media (min-width:1100px){
+  .tks .aside{display:block;width:248px;flex:0 0 248px;border-left:1px solid #dcdacb;background:#f4f3e9;
+    padding:16px 14px;font-size:11.5px;color:#3f463f;overflow:auto}
+  .tks .aside h5{margin:0 0 8px;font-size:10px;letter-spacing:2px;color:#8a8f84;font-weight:400}
+  .tks .aside p{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+  .tks .aside p span{color:#7d8479}
+  .tks .aside p b{font-weight:700;color:#1e2a20}
+  .tks .aside h5:not(:first-child){margin-top:18px;border-top:1px solid #e2dfd0;padding-top:12px}
+  .tks .aside .prog{height:5px;background:#e0ddcd;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+  .tks .aside .prog i{display:block;height:100%;background:linear-gradient(90deg,#4a8f5e,#2f6b45)}
+  .tks .aside .asideNote{margin-top:16px;font-size:10px;line-height:1.9;color:#9a9d92;border-top:1px dashed #d8d5c4;padding-top:10px}
+}
+.mq{margin-top:10px;border:1px solid #26332b;border-radius:2px;overflow:hidden}
+.mq div{display:flex;justify-content:space-between;gap:10px;padding:7px 11px;font:10.5px/1.6 Consolas,monospace;
+  color:#8fae9b;border-bottom:1px solid #1c2620;background:#0d1310}
+.mq div:last-child{border-bottom:none}
+.mq b{color:#6f8f7b;font-weight:400;white-space:nowrap}
+/* ---------------- 系统管理（全屏单页） ---------------- */
+/* ---------------- 工单列表 / 详情 ---------------- */
+.wolist-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wotbar{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
+.chip{font-size:11px;padding:4px 12px;border:1px solid #cfccb9;border-radius:12px;color:#5b6259;background:#fff;cursor:default}
+.chip.on{background:#20364a;border-color:#20364a;color:#fff}
+.wotinfo{margin-left:auto;font-size:10.5px;color:#9aa093;font-family:Consolas,monospace}
+.wot{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid #dedbc8}
+.wot th{background:#eef0e6;text-align:left;font-size:10.5px;letter-spacing:1px;color:#5d675c;font-weight:700;padding:8px 10px;border-bottom:1px solid #dcd9c6}
+.wot td{padding:10px;border-bottom:1px solid #eeece0;color:#2a2f2a;vertical-align:middle}
+.wot .mono{font-family:Consolas,monospace;font-size:11px;color:#5d675c}
+.wot .rowlink{cursor:pointer}
+.wot .rowlink:hover td{background:#f4f7fb}
+.wot .wott{color:#1d4f7f;text-decoration:underline}
+.wot tr.wait td{color:#a3a89c;font-style:italic;background:#faf9f2}
+.chip2{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.chip2.new{background:#e8f0fa;color:#1d5591;border:1px solid #bdd3ea}
+.chip2.ok{background:#e9f3ea;color:#2c6b3f;border:1px solid #bcd9c2}
+.pr{font-size:10px;padding:2px 9px;border-radius:10px}
+.pr.n{background:#f1f2ec;color:#7b8378;border:1px solid #dddccd}
+.pr.h{background:#fbf0dc;color:#8a5b16;border:1px solid #e8d3a8}
+.pr.u{background:#f9e7e3;color:#a33c25;border:1px solid #e6c1b5;font-weight:700}
+.chip2.del{background:#f7eae6;color:#9a3c28;border:1px solid #e3c4b8}
+.crumb2{font-size:11px;color:#8f948a;margin-bottom:10px}
+.crumb2 .lnk{color:#1d5c9e;cursor:pointer;text-decoration:underline}
+.wodoc{background:#fff;border:1px solid #dedbc8;border-radius:3px;padding:18px 20px 16px;max-width:920px}
+.wodoc-hd{border-bottom:1px solid #eeece0;padding-bottom:12px;margin-bottom:14px;position:relative}
+.wono{font:10.5px Consolas,monospace;color:#93a08f;letter-spacing:1px}
+.wotitle{font-size:17px;font-weight:700;color:#16241c;margin-top:4px;line-height:1.5}
+.wostate{position:absolute;right:0;top:0;font-size:10.5px;color:#6d7a6c;border:1px solid #d8d5c4;padding:3px 9px;border-radius:10px;background:#faf9f2}
+.wogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:11.5px;margin-bottom:14px}
+.wogrid div{display:flex;gap:8px}
+.wogrid span{color:#8f948a;flex:0 0 62px}
+.wogrid b{font-weight:400;color:#2b332b}
+.wosec{font-size:10.5px;letter-spacing:2px;color:#8f948a;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px dotted #e0ddcd}
+.woclause{font-size:12px;color:#3d4a3f;background:#f7f8f1;border-left:2px solid #b9c4ad;padding:9px 12px;line-height:1.85}
+.worep{font-size:12px;color:#2f3a33;line-height:1.9;padding:2px 0 2px 12px;border-left:2px solid #d8d5c4;font-style:normal}
+.woreq{font-size:12.5px;color:#1f2a24;line-height:1.9}
+.wometa{font-size:11px;color:#8f948a;margin-bottom:6px;font-family:Consolas,monospace}
+.woback{margin-top:18px;padding-top:12px;border-top:1px solid #eeece0}
+@media (max-width:760px){
+  .wogrid{grid-template-columns:1fr}
+  .wot th:nth-child(2),.wot td:nth-child(2),.wot th:nth-child(4),.wot td:nth-child(4),.wot th:nth-child(5),.wot td:nth-child(5){display:none}
+}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 18px}
+.cards .c{background:#fff;border:1px solid #e2dfcd;border-radius:3px;padding:12px 14px;position:relative}
+.cards .c span{display:block;font-size:10.5px;color:#8b9186;letter-spacing:1px}
+.cards .c b{font-size:26px;color:#1b2a20;font-weight:700;letter-spacing:.5px;line-height:1.4}
+.cards .c i{font-style:normal;font-size:10.5px;color:#9aa093;margin-left:4px}
+.syshd2{font-size:12px;font-weight:700;color:#3d4a3f;letter-spacing:2px;margin:16px 0 8px;padding-bottom:6px;border-bottom:1px solid #e2dfcd}
+.notice{background:#fff;border:1px solid #e2dfcd;border-radius:3px}
+.notice .ni{display:flex;gap:12px;padding:9px 12px;font-size:11.5px;border-bottom:1px dotted #e6e3d3;align-items:baseline}
+.notice .ni:last-child{border-bottom:none}
+.notice .nd{font-family:Consolas,monospace;color:#9aa093;font-size:10.5px;flex:0 0 auto}
+.notice .nt{flex:1;color:#2c332c}
+.notice .nr{color:#9aa093;font-size:10.5px;flex:0 0 auto}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.qk{padding:8px 14px;font:12px Tahoma,"Microsoft YaHei";border:1px solid #c6c3ae;background:linear-gradient(180deg,#fff,#f0eee0);
+  border-radius:3px;cursor:pointer;color:#28302a}
+.qk:hover{border-color:#2b6cb0;color:#1d4f7f}
+.qk.pri{background:linear-gradient(180deg,#3f8ae0,#2166b8);color:#fff;border-color:#1a4f92}
+.lsearch{display:flex;gap:8px;margin:0 0 12px;max-width:520px}
+.lsearch input{flex:1;padding:7px 10px;border:1px solid #b9b7a4;border-radius:2px;font:12px Tahoma;background:#fff}
+.memt .tlink{color:#1d5c9e;cursor:pointer;text-decoration:underline}
+.memt .tlink:hover{color:#0d3f70}
+@media (max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+
+.syswrap{display:flex;flex-direction:column;height:100%;min-height:0}
+.sysnav{flex:0 0 42px;display:flex;align-items:flex-end;gap:2px;padding:0 14px;background:#e9e6d6;border-bottom:1px solid #ccc9b4}
+.sysnav span{padding:6px 14px;font-size:12px;color:#4c524a;border:1px solid transparent;border-bottom:none;
+  border-radius:3px 3px 0 0;cursor:pointer;position:relative;top:1px}
+.sysnav span:hover{background:#f2f0e2}
+.sysnav span.on{background:#fbfaf3;border-color:#ccc9b4;color:#16241c;font-weight:700;box-shadow:inset 0 2px 0 #2b6cb0}
+.sysnav .sysme{margin-left:auto;font-size:10.5px;color:#8a8f83;padding-bottom:11px}
+.syswrap .tks{flex:1;min-height:0;height:auto}
+.syspad{flex:1;min-height:0;overflow:auto;padding:18px 22px 34px;background:#fbfaf3}
+.syspad .mon{min-height:0;border:1px solid #26332b;border-radius:3px}
+.syshd{font-size:16px;font-weight:700;color:#1b2a20;letter-spacing:.5px}
+.syssub{font-size:11px;color:#8a8f84;margin:4px 0 14px;font-family:Consolas,monospace}
+.admnote{background:#fdf7e3;border:1px solid #e5d6a8;color:#6b5a20;font-size:11.5px;padding:8px 11px;border-radius:3px;margin-bottom:12px}
+.memt{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid #e2dfcd}
+.memt th{background:#eef0e6;text-align:left;font-weight:700;color:#3d4a3f;font-size:11px;letter-spacing:1px;padding:8px 10px;border-bottom:1px solid #dcd9c6}
+.memt td{padding:9px 10px;border-bottom:1px solid #eeece0;color:#2a2f2a}
+.memt tr.off td{color:#9aa093;background:#faf9f2}
+.sysnote{margin-top:14px;font-size:10.5px;line-height:2;color:#8f948a}
+.syslogin{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;
+  background:radial-gradient(120% 100% at 50% 0%,#17313f 0%,#0b1720 55%,#070d12 100%)}
+.syslogin .card{width:100%;max-width:380px;background:#fbfaf3;border:1px solid #0a246a;border-radius:3px;
+  box-shadow:0 20px 50px rgba(0,0,0,.55);padding:22px 24px 18px}
+.syslogin .lt{font-size:15.5px;font-weight:700;color:#17281e;letter-spacing:1px}
+.syslogin .ls{font:9.5px/1.6 Consolas,monospace;letter-spacing:2px;color:#8a9084;margin:4px 0 18px}
+.syslogin .lf{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.syslogin .lf label{width:48px;font-size:12px;color:#4d534b;text-align:right}
+.syslogin .lf input{flex:1;padding:7px 9px;border:1px solid #b9b7a4;background:#fff;font:12.5px Tahoma;border-radius:2px}
+.syslogin .lf input:focus{outline:none;border-color:#2b6cb0;box-shadow:0 0 0 2px rgba(43,108,176,.15)}
+.syslogin .lb{display:flex;align-items:center;gap:10px;margin-top:16px}
+.syslogin .lb .tip{font-size:10px;color:#9a9e93}
+.syslogin .lb2{display:flex;gap:6px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed #dedbca;font-size:10.5px}
+.syslogin .lnk{color:#1d5c9e;cursor:pointer;text-decoration:underline}
+.syslogin .foot{margin-top:16px;font:9.5px Consolas,monospace;color:rgba(180,210,230,.38);letter-spacing:1px}
+@media (max-width:640px){
+  .sysnav{padding:0 8px;overflow-x:auto}
+  .sysnav span{padding:6px 10px;font-size:11.5px}
+  .sysnav .sysme .who{display:none}
+  .syspad{padding:14px 12px 26px}
+}
+.sysnav .outadm{color:#1d5c9e;text-decoration:underline;cursor:pointer;margin-left:6px}
+.sysnav.adm{background:#e6e2cf}
+/* ---------------- 监控代理 ---------------- */
+.mon{padding:22px 26px 40px;max-width:none;min-height:100%;background:#101512;color:#c4d2c8}
+.mon .rec{display:flex;align-items:center;gap:7px;font:10.5px Consolas,monospace;color:#d05a45;letter-spacing:1px}
+.mon .rec i{width:7px;height:7px;border-radius:50%;background:#d05a45;animation:blink 1.6s infinite;font-style:normal}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.mon h2{margin:0 0 4px;font-size:17px;letter-spacing:.5px;color:#e8f2ea}
+.mon .sub{font-size:11px;color:#71857a;margin-bottom:14px;font-family:Consolas,monospace;letter-spacing:.4px}
+.mon .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:2px}
+.mon .pill.on{background:#e8f4ea;color:#2c7a45;border:1px solid #b6dcc0}
+.mon .pill.off{background:#f6e9e5;color:#9a3b28;border:1px solid #e3c2b8}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+@media (max-width:700px){.kg{grid-template-columns:repeat(2,1fr)}}
+.kg div{background:#182019;border:1px solid #27332c;padding:10px 12px;border-radius:3px;font-size:11.5px;color:#8ea294}
+.kg div b{display:block;font-size:15px;color:#e6f2ea;margin-top:3px;letter-spacing:.5px}
+.msec{margin-top:18px;font-size:11px;color:#7d9385;letter-spacing:2px;border-bottom:1px solid #26332b;padding-bottom:5px}
+.mlist{margin-top:8px;font:11px/1.95 Consolas,monospace;color:#9ecbae;background:#0b100d;border:1px solid #26332b;padding:8px 10px;border-radius:2px;max-height:150px;overflow:auto}
+.mlist i{color:#5d7a66;font-style:normal;margin-right:10px}
+.mrow{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.mrow input{flex:1;min-width:120px;padding:6px 9px;border:1px solid #2f3d34;font:12px Consolas,monospace;border-radius:2px;background:#141c17;color:#d6e8db}
+.mnote{margin-top:16px;font-size:10.5px;line-height:2;color:#6b7f72}
+
+/* ---------------- 任务栏 ---------------- */
+#bar{position:absolute;left:0;right:0;bottom:0;height:36px;z-index:40;display:flex;align-items:stretch;
+  background:linear-gradient(180deg,#3f8cf3 0%,#245edb 9%,#2052c4 88%,#1b47ab 100%);
+  border-top:1px solid #5ba0ff}
+#startBtn,#startBtn2{display:flex;align-items:center;gap:5px;padding:0 13px 0 9px;color:#fff;font-size:12.5px;font-weight:bold;
+  font-style:italic;cursor:pointer;text-shadow:1px 1px 1px rgba(0,0,0,.45);border-radius:0 11px 11px 0;
+  background:linear-gradient(180deg,#5fbb4a 0%,#3f9e2e 50%,#2f8a22 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#tasks{flex:1;display:flex;gap:3px;padding:4px 5px;overflow:hidden;min-width:0}
+.tk{flex:0 1 auto;max-width:200px;min-width:0;padding:0 9px;display:flex;align-items:center;color:#eaf2ff;font-size:11.5px;
+  background:linear-gradient(180deg,#4a8ef0,#2a63cf);border:1px solid #1a4bb0;border-radius:3px;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk.act{background:linear-gradient(180deg,#1b48a8,#3c78dc);box-shadow:inset 1px 1px 3px rgba(0,0,0,.5)}
+#tray{display:flex;align-items:center;gap:8px;padding:0 10px;color:#e8f2ff;font-size:11.5px;
+  background:linear-gradient(180deg,#1c8fd8,#1779bb);border-left:1px solid #5ba0ff;white-space:nowrap}
+#clock{font-family:"Consolas",monospace;letter-spacing:.5px}
+#hintBtn{cursor:pointer;width:22px;height:22px;border-radius:50%;border:1px solid #bfe3ff;color:#eaf6ff;
+  display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(255,255,255,.12)}
+
+/* ---------------- 窗口 ---------------- */
+#winLayer{position:absolute;left:0;right:0;top:0;bottom:36px;z-index:30;display:flex;flex-direction:column;background:#f2f0e6}
+.page{flex:1;display:flex;flex-direction:column;min-height:0;background:#f7f6ef;position:relative;
+  animation:pin .18s ease-out}
+@keyframes pin{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pbar{flex:0 0 40px;display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff;font-size:12.5px;
+  background:linear-gradient(180deg,#0058ee 0%,#2f86f5 6%,#1568dc 55%,#0046d5 100%);
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.pbar .back{flex:0 0 auto;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);color:#fff;
+  font:11.5px Tahoma;padding:3px 10px;border-radius:3px;cursor:pointer}
+.pbar .back:hover{background:rgba(255,255,255,.3)}
+.pbar .pttl{font-weight:700;letter-spacing:.4px;text-shadow:1px 1px 1px rgba(0,0,0,.4);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pbar .pmt{margin-left:auto;font:11px Consolas,monospace;opacity:.9;white-space:nowrap}
+.pbody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#fbfaf3}
+.pbody.no-pad{background:#fff}
+.pbody.dark{background:#101512}
+.tks .main > *{max-width:880px}
+.tks .main h3{border-left:3px solid #2b6cb0;padding-left:9px;margin-bottom:8px}
+.tks .main .meta{background:#f8f7ee;border:1px solid #e7e4d4;border-radius:3px;padding:9px 12px;line-height:1.9;color:#4c4d47}
+.winbar{height:29px;flex:0 0 29px;display:flex;align-items:center;gap:6px;padding:0 5px 0 8px;color:#fff;font-size:12px;font-weight:bold;
+  background:linear-gradient(180deg,#0058ee 0%,#3a93ff 6%,#1a72e8 40%,#0054e3 92%,#0046d5 100%);
+  text-shadow:1px 1px 1px rgba(0,0,0,.45)}
+.winbar .ttl{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:.2px}
+.winbar .bx{width:22px;height:20px;flex:0 0 22px;border:1px solid #fff;border-radius:3px;color:#fff;font-size:12px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:linear-gradient(180deg,#4f97f7,#0b5bd3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.winbar .bx:hover{background:linear-gradient(180deg,#e05b4a,#b32a1c)}
+.winbody{flex:1;min-height:0;overflow:auto;background:#fff;position:relative;-webkit-overflow-scrolling:touch}
+
+/* 通用控件 */
+.btn{font:12px Tahoma,"Microsoft YaHei",sans-serif;padding:5px 13px;border:1px solid #7f9db9;border-radius:3px;
+  background:linear-gradient(180deg,#fff,#ece9d8);cursor:pointer;color:#1a1a1a;white-space:nowrap}
+.btn:hover{background:linear-gradient(180deg,#fff,#dfeaf6)}
+.btn:active{background:#d6e3f3;box-shadow:inset 1px 1px 3px rgba(0,0,0,.25)}
+.btn.pri{background:linear-gradient(180deg,#5aa5f7,#1a6fd6);color:#fff;border-color:#15559e;font-weight:bold}
+.btn.dan{background:linear-gradient(180deg,#f08a7a,#cc3a26);color:#fff;border-color:#a52a16;font-weight:bold}
+.btn.gho{background:#f4f2e8}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+
+/* ---------------- 工单 ---------------- */
+.tks{display:flex;height:100%;min-height:300px;font-size:12.5px;background:#f6f6f2}
+.tks .side{width:238px;flex:0 0 238px;background:#eef0ec;border-right:1px solid #c6cbc0;display:flex;flex-direction:column;min-height:0}
+.tks .side h4{margin:0;padding:7px 10px;font-size:11px;color:#3c4a3c;letter-spacing:1px;background:#dfe4da;
+  border-bottom:1px solid #c6cbc0;font-weight:700;display:flex;justify-content:space-between}
+.tks .list{flex:1;overflow:auto;min-height:0}
+.tks .it{padding:7px 10px;border-bottom:1px dotted #cdd2c8;cursor:pointer;line-height:1.5;position:relative}
+.tks .it:hover{background:#e4ece2}
+.tks .it.on{background:#d3e3f6;box-shadow:inset 3px 0 0 #2a6fd0}
+.tks .it b{display:block;font-size:11.5px;color:#1b1b1b;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:34px}
+.tks .it i{font-style:normal;color:#77807a;font-size:10px}
+.tks .it.done b{color:#9aa29c}
+.tks .it .tag{position:absolute;right:7px;top:8px;font-size:9px;padding:1px 4px;border-radius:2px;color:#fff}
+.tag.new{background:#d34b2f}.tag.ok{background:#2f8a4b}.tag.wait{background:#c08a1e}
+.tks .it.lock{opacity:.55;cursor:default}
+.tks .main{flex:1;overflow:auto;background:#fff;padding:13px 16px 26px;min-height:0}
+.tks .main h3{margin:0 0 4px;font-size:15.5px;color:#12243a;line-height:1.5}
+.meta{font-size:10.5px;color:#7b848c;margin-bottom:9px;line-height:1.8;border-bottom:1px dotted #d5d5d5;padding-bottom:7px}
+.meta code{background:#eef1f4;padding:1px 4px;border-radius:2px;color:#3d5a75;font-family:"Consolas",monospace}
+.post{font-size:13px;line-height:1.95;color:#232323;white-space:pre-wrap;word-break:break-word}
+.rule{margin-top:14px;background:#fdf7e3;border:1px solid #e5d6a8;border-radius:3px;padding:8px 10px;font-size:11px;color:#6b5a20;line-height:1.8}
+.rule b{color:#8a6d10}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #ececec}
+.hintline{font-size:10.5px;color:#98a0a8;margin-top:10px;line-height:1.8}
+.empty{padding:50px 26px;text-align:center;color:#9aa3ab;font-size:12px;line-height:2}
+.verdict{margin-top:12px;padding:9px 11px;background:#eef6ee;border-left:3px solid #2f8a4b;font-size:11.5px;line-height:1.85;color:#2d4a33}
+.verdict.red{background:#fbeeee;border-color:#b8402c;color:#5c2b22}
+
+/* ---------------- 浏览器 / 论坛 ---------------- */
+.ie{display:flex;flex-direction:column;height:100%;background:#fff}
+.ie .addr{display:flex;align-items:center;gap:6px;padding:5px 7px;background:#ece9d8;border-bottom:1px solid #c9c6b6;font-size:11px}
+.ie .addr input{flex:1;min-width:0;padding:2px 6px;border:1px solid #7f9db9;font:11.5px "Consolas",monospace;height:24px;color:#333}
+.ie .pg{flex:1;overflow:auto;background:#fff;min-height:0}
+.bbs{font-family:"Songti SC","SimSun",serif;color:#222}
+.bbs .hc{background:linear-gradient(180deg,#0d4f74,#0a3a58);color:#dff1ff;padding:11px 14px}
+.bbs .hc b{font-size:16px;letter-spacing:2px}
+.bbs .hc i{display:block;font-style:normal;font-size:10px;opacity:.72;letter-spacing:1px;margin-top:3px;font-family:"Consolas",monospace}
+.bbs .nav2{display:flex;gap:10px;flex-wrap:wrap;padding:6px 14px;background:#0a3a58;color:#9fd0ee;font-size:10.5px;border-bottom:1px solid #1a5b80}
+.bbs .nav2 span{cursor:pointer}
+.bbs .nav2 span:hover{color:#fff;text-decoration:underline}
+.bbs .wrap{padding:12px 14px 26px;font-size:12.5px;line-height:1.9}
+.bbs .crumb{font-size:10.5px;color:#7b8a96;margin-bottom:8px;font-family:"Microsoft YaHei",sans-serif}
+.bbs .crumb span{color:#0b3f8f;cursor:pointer}
+.bbs table{width:100%;border-collapse:collapse;font-size:12px}
+.bbs th{background:#eef2f5;border-bottom:1px solid #cfd8e0;padding:5px 6px;text-align:left;font-weight:400;color:#5b6b78;font-size:10.5px}
+.bbs td{border-bottom:1px dotted #dfe4e8;padding:7px 6px;vertical-align:top}
+.bbs td.t{cursor:pointer}
+.bbs td.t:hover{color:#0b3f8f;text-decoration:underline}
+.bbs .au{color:#5f7385;font-size:10.5px;font-family:"Microsoft YaHei",sans-serif}
+.bbs .sticky{background:#fbf7ea}
+.bbs .sticky td.t{color:#8a6d10}
+.bbs .pl{font-size:14px;font-weight:700;margin:0 0 6px;line-height:1.5;font-family:"Microsoft YaHei",sans-serif}
+.bbs .pt{font-size:10.5px;color:#7b8a96;font-family:"Microsoft YaHei",sans-serif;border-bottom:1px solid #e2e8ec;padding-bottom:7px;margin-bottom:10px}
+.bbs .pb{font-size:13px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.bbs .pb .del{background:#f3dede;color:#8a3a2a;text-decoration:line-through}
+.bbs .floor{border-top:1px dotted #e0e5e9;padding:9px 0 4px;display:flex;gap:9px}
+.bbs .av{width:30px;height:30px;flex:0 0 30px;border-radius:2px;background:#dfe6ec;color:#6a7d8c;
+  display:flex;align-items:center;justify-content:center;font:11px "Microsoft YaHei",sans-serif}
+.bbs .fc{flex:1;min-width:0}
+.bbs .fn{font-size:10.5px;color:#7b8a96;font-family:"Microsoft YaHei",sans-serif;margin-bottom:2px}
+.bbs .ft2{font-size:12px;line-height:1.85}
+.bbs .notice{background:#fdf6e0;border:1px solid #e8d8a8;color:#6b5a20;padding:8px 10px;font-size:11px;line-height:1.8;
+  font-family:"Microsoft YaHei",sans-serif;margin:10px 0}
+.bbs .sr{display:flex;gap:6px;margin:10px 0 4px}
+.bbs .sr input{flex:1;min-width:0;padding:4px 8px;border:1px solid #7f9db9;font:12px "Microsoft YaHei"}
+.bbs .res{padding:8px 0;border-bottom:1px dotted #e2e8ec;font-family:"Microsoft YaHei",sans-serif}
+.bbs .res b{color:#0b3f8f;font-size:12.5px;cursor:pointer}
+.bbs .res b:hover{text-decoration:underline}
+.bbs .res p{margin:2px 0 0;color:#5a6a76;font-size:11px;line-height:1.75}
+.bbs .res u{color:#2f7d32;text-decoration:none;font-size:10px;font-family:"Consolas",monospace}
+.bbs .loadmore{text-align:center;padding:10px;font-size:11px;color:#7b8a96;font-family:"Microsoft YaHei",sans-serif}
+
+/* ---------------- 记事本 / 文件 ---------------- */
+.np{height:100%;display:flex;flex-direction:column;background:#fff}
+.np .tabs{display:flex;gap:2px;background:#e6e3d4;padding:4px 6px 0;border-bottom:1px solid #b9b6a6;overflow:auto}
+.np .tabs div{padding:4px 11px;font-size:11px;background:#d8d5c4;border:1px solid #b9b6a6;border-bottom:none;border-radius:3px 3px 0 0;
+  cursor:pointer;color:#4b4b4b;white-space:nowrap}
+.np .tabs div.on{background:#fff;color:#000;font-weight:bold;position:relative;top:1px}
+.np .doc{flex:1;overflow:auto;padding:15px 17px 30px;font:12.5px/2.05 "Songti SC","SimSun",serif;color:#1d1d1d;white-space:pre-wrap}
+.np .doc.mono{font:11.5px/1.95 "Consolas","Courier New",monospace}
+.np .doc h2{font:13px/1.6 "Microsoft YaHei",sans-serif;margin:0 0 10px;letter-spacing:1px;color:#111}
+.np .doc .sig{display:block;text-align:right;color:#6b7280;margin-top:14px}
+.np .bar2{flex:0 0 auto;padding:4px 8px;background:#ece9d8;border-top:1px solid #c9c6b6;font-size:10.5px;color:#5b5b5b}
+.ex{height:100%;display:flex;flex-direction:column;background:#fff}
+.ex .tb{padding:5px 7px;background:#ece9d8;border-bottom:1px solid #c9c6b6;display:flex;gap:10px;font-size:11px;color:#333;align-items:center;flex-wrap:wrap}
+.ex .grid2{flex:1;overflow:auto;padding:12px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:0}
+.fi{width:96px;padding:8px 4px;text-align:center;border:1px dashed transparent;border-radius:3px;cursor:pointer}
+.fi:hover{background:#eaf2fd;border-color:#a9c8ea}
+.fi svg{width:30px;height:30px;display:block;margin:0 auto 4px}
+.fi span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:10.5px;line-height:1.4;color:#1d1d1d;word-break:break-all;height:2.8em}
+.fi{vertical-align:top;display:inline-block}
+.fi.lock{cursor:default}
+.ex .st{flex:0 0 auto;padding:4px 8px;background:#ece9d8;border-top:1px solid #c9c6b6;font-size:10.5px;color:#555}
+.sysinfo{padding:14px 18px;font-size:12px;line-height:2.15;color:#222}
+.sysinfo b{display:inline-block;min-width:92px;color:#4a5a6a;font-weight:400}
+.sysinfo .hl{background:#fff6b0;padding:0 3px;font-family:"Consolas",monospace}
+.sysinfo hr{border:none;border-top:1px dotted #ccc;margin:12px 0}
+
+/* 表格 */
+.xls{width:100%;border-collapse:collapse;font:11px/1.6 "Microsoft YaHei",sans-serif}
+.xls th{background:#e8e8e8;border:1px solid #b9b9b9;padding:5px 6px;font-weight:700;text-align:left;white-space:nowrap;position:sticky;top:0;z-index:2}
+.xls td{border:1px solid #cfcfcf;padding:5px 6px;vertical-align:top}
+.xls tr:nth-child(even) td{background:#f7f7f5}
+.xls tr.hit td{background:#fff3c4;box-shadow:inset 0 0 0 1px #d8b350}
+.xls .num{color:#7a7a7a;text-align:center;white-space:nowrap}
+.xlsbar{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#ece9d8;border-bottom:1px solid #c9c6b6;font-size:10.5px;color:#444;flex-wrap:wrap}
+.xls-wrap{overflow:auto;max-height:100%}
+
+/* 图片查看器 */
+.pv{height:100%;display:flex;flex-direction:column;background:#2a2a2a}
+.pv .bar2{padding:4px 8px;background:#3c3c3c;color:#ddd;font-size:10.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pv .bar2 span{cursor:pointer;padding:1px 8px;border:1px solid #5a5a5a;border-radius:2px}
+.pv .bar2 span:hover{background:#555}
+.pv .stg{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+.pv .stg img,.pv .stg svg{max-width:100%;max-height:100%;display:block;box-shadow:0 0 0 1px #000;transition:transform .18s}
+.pv .cap{padding:6px 10px;background:#333;color:#aaa;font-size:10px;line-height:1.7}
+
+/* 聊天 */
+.ch{height:100%;display:flex;flex-direction:column;background:#eef3f8}
+.ch .hd{padding:6px 10px;background:#dfe8f2;border-bottom:1px solid #bcccd8;font-size:11px;color:#35506b;display:flex;justify-content:space-between;gap:8px}
+.ch .log{flex:1;overflow:auto;padding:9px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.msg{max-width:84%;padding:7px 10px;border-radius:6px;font-size:12px;line-height:1.8;position:relative;white-space:pre-wrap;word-break:break-word}
+.msg .nm{font-size:10px;color:#7b8b9b;margin-bottom:2px}
+.msg.other{background:#fff;border:1px solid #cdd8e2;align-self:flex-start}
+.msg.me{background:#d5e9fb;border:1px solid #a9cbe8;align-self:flex-end}
+.msg.sys{align-self:center;background:#f0efe4;border:1px solid #dcd9c4;color:#7a7560;font-size:10.5px;max-width:96%;text-align:center}
+.ch .say{flex:0 0 auto;display:flex;gap:6px;padding:6px;background:#dfe8f2;border-top:1px solid #bcccd8}
+.ch .say input{flex:1;min-width:0;padding:3px 7px;border:1px solid #7f9db9;font:12px "Microsoft YaHei";height:28px}
+.ch .tabs2{display:flex;gap:2px;background:#d6e2ee;padding:4px 5px 0;overflow:auto}
+.ch .tabs2 div{padding:4px 10px;font-size:11px;background:#c3d2e0;border:1px solid #a8bccc;border-bottom:none;border-radius:3px 3px 0 0;cursor:pointer;white-space:nowrap;color:#39505f}
+.ch .tabs2 div.on{background:#eef3f8;color:#12263a;font-weight:bold}
+
+/* 弹窗 */
+#modals{position:absolute;inset:0;z-index:2000;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{width:min(400px,94vw);pointer-events:auto;background:#ece9d8;border:1px solid #0831d9;border-radius:8px 8px 0 0;
+  box-shadow:0 16px 40px rgba(0,0,0,.6);overflow:hidden;max-height:86vh;display:flex;flex-direction:column}
+.dlg .bar{height:26px;flex:0 0 26px;display:flex;align-items:center;padding:0 8px;color:#fff;font-size:12px;font-weight:bold;
+  background:linear-gradient(180deg,#0058ee,#3a93ff 6%,#1a72e8 40%,#0054e3 100%)}
+.dlg .bd{padding:14px 16px;font-size:12px;line-height:1.95;color:#1c1c1c;overflow:auto}
+.dlg .ft{padding:0 16px 13px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.dlg input{width:100%;padding:5px 8px;border:1px solid #7f9db9;font:13px "Consolas",monospace;margin-top:8px}
+.dlg .hd2{font-weight:700;margin-bottom:6px;font-size:12.5px}
+.dlg .sm{font-size:11px;color:#6b6b6b;line-height:1.8;margin-top:6px}
+.hintbox{max-height:44vh;overflow:auto;background:#fff;border:1px solid #d5d2c2;padding:9px 10px;font-size:11.5px;line-height:1.9;margin-top:8px}
+
+/* 结局 */
+#ending{position:absolute;inset:0;z-index:3000;background:#04070a;color:#d7e2ea;padding:38px 24px;overflow:auto;
+  display:flex;flex-direction:column;justify-content:center;align-items:center}
+#ending .in{width:min(640px,100%)}
+#ending .no{font:10.5px/1 "Consolas",monospace;letter-spacing:4px;color:#5d7f96;margin-bottom:12px}
+#ending h1{font-family:"Songti SC","SimSun",serif;font-size:clamp(26px,7vw,34px);margin:0 0 7px;letter-spacing:.12em;font-weight:700;color:#f2f7fa}
+#ending .en{font:10px/1 "Consolas",monospace;letter-spacing:3px;color:#54748a;margin-bottom:22px}
+#ending .tx{font-size:13px;line-height:2.25;color:#c3d2dc;white-space:pre-wrap}
+#ending .tx em{font-style:normal;color:#f0d9a0}
+#ending .ft{margin-top:28px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid #16222c;padding-top:16px}
+#ending .col{font:10.5px/1.6 "Consolas",monospace;color:#5f7f95;margin-left:auto}
+#ending .btn{background:#101b24;border-color:#2f4b5e;color:#bcd3e0}
+#ending .btn:hover{background:#16283a}
+
+/* 提示/记录 */
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;z-index:2500;background:#fffbe6;border:1px solid #d8c98a;
+  border-radius:3px;padding:8px 13px;font-size:11.5px;color:#5d5326;box-shadow:0 6px 18px rgba(0,0,0,.4);
+  max-width:86%;line-height:1.7;animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+#nb{position:absolute;inset:0;z-index:2200;background:rgba(4,7,10,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#nb .card{width:min(460px,96vw);max-height:84vh;background:#fbfaf0;border:1px solid #c9c2a0;box-shadow:0 20px 50px rgba(0,0,0,.7);
+  display:flex;flex-direction:column;transform:rotate(-.4deg)}
+#nb .card h3{margin:0;padding:11px 14px;font:12px/1.5 "Microsoft YaHei",sans-serif;background:#e9e3c6;border-bottom:1px solid #cfc8a4;
+  display:flex;justify-content:space-between;align-items:center}
+#nb .card .body{overflow:auto;padding:12px 14px 18px;font:12px/1.95 "Songti SC","SimSun",serif;white-space:pre-wrap;color:#2a2a26}
+#nb .card .body b{font-family:"Microsoft YaHei",sans-serif;font-size:11.5px;color:#8a6a10}
+#nb .card .ft{padding:8px 14px;border-top:1px solid #e0dab8;text-align:right;background:#f3efd8}
+
+@media (min-width:1101px){#app{max-width:none}}
+@media (max-width:640px){
+  #winLayer{padding:0}
+  .pbar{flex:0 0 38px;font-size:12px}
+  .pbar .pmt{display:none}
+  .tks{flex-direction:column}
+  .tks .side{width:100%;flex:0 0 auto;max-height:150px;border-right:none;border-bottom:1px solid #c6cbc0}
+  .tks .list{display:flex;overflow-x:auto;overflow-y:hidden}
+  .tks .it{flex:0 0 168px;border-right:1px dotted #cdd2c8;border-bottom:none}
+  .tks .main{padding:11px 12px 24px}
+  .bbs .wrap{padding:10px 11px 22px}
+  .ico{width:74px}
+  .ico span{font-size:10.5px}
+  #ending{padding:30px 20px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="start">
+    <div class="tag">BLUEWAVE · 内容终端 · 2007 — 2010</div>
+    <h1>已阅，无需处理</h1>
+    <div class="en">READ. NO ACTION REQUIRED.</div>
+    <div class="line"></div>
+    <div class="desc">
+      2010 年 1 月 8 日，潭州下了今年第一场雪。<br>
+      你在「蓝汛网络信息服务有限公司」上夜班，负责一个本地论坛的<b>内容处置</b>。<br>
+      今晚有六张工单。每一张，你都可以照做，也可以不做。
+    </div>
+    <button class="go" id="startBtn">开 始 值 班</button>
+    <div class="warn">含网络暴力、事故伤亡的间接描写，无惊吓画面。无音效，约 60–90 分钟。</div>
+    <div class="col" id="startCol"></div>
+  </div>
+
+  <div id="boot" class="hide"></div>
+  <div id="login" class="hide"></div>
+
+  <div id="desk" class="hide">
+    <div class="grid"></div>
+    <div class="wm"><b>蓝汛</b><s>网络信息服务有限公司</s><i>BLUEWAVE INFO SERVICE CO., LTD.</i><u>内容部 · 夜班终端 07 · 10.12.7.31</u></div>
+    <div id="icons"></div>
+  </div>
+
+  <div id="bar" class="hide">
+    <div id="startBtn2">开始</div>
+    <div id="tasks"></div>
+    <div id="tray"><div id="hintBtn">?</div><span id="clock">23:00</span></div>
+  </div>
+
+  <div id="winLayer" class="hide"></div>
+  <div id="modals"></div>
+  <div id="nb" class="hide"></div>
+  <div id="ending" class="hide"></div>
+</div>
+
+<script>
+/* ============================================================
+   已阅，无需处理 / READ. NO ACTION REQUIRED.
+   一部关于「删帖」的伪系统网页解谜
+   ============================================================ */
+var D = {};
+
+D.notices = [
+["2010-01-08","内容部年终考核表已下发，请于 1 月 15 日前提交。","行政部"],
+["2010-01-05","夜班岗位空缺一名，内部推荐奖励 300 元。","人力资源部"],
+["2009-12-31","系统将于 1 月 10 日 02:00 升级，期间暂停工单派发。","技术部"],
+["2009-12-28","关于加强审核记录留存与工单闭环的提醒。","内容部"]
+];
+
+/* ---------------- 论坛帖子 ---------------- */
+D.posts = {
+p101:{title:"求租：市中心一室一厅，800以内",board:"房屋租售",author:"小杨",uid:"8831",time:"2010-01-08 22:41",clicks:"37",
+body:`本人女，一个人住，要求有暖气、能洗澡，最好离一中近一点。
+中介勿扰。`,
+replies:[{n:1,name:"路过的",time:"22:45",text:"800 现在租不到吧"},{n:2,name:"小杨",time:"22:47",text:"可以商量，主要是要暖气"}],img:null},
+
+p102:{title:"7号楼外墙又掉水泥了，物业来看看",board:"潭州茶座",author:"三楼老李",uid:"4412",time:"2009-11-02 19:06",clicks:"826",
+body:`今天晚上六点多，棉纺三厂家属院 7 号楼西侧外墙掉了一大块水泥，砸在楼下自行车棚上，棚顶砸穿了一个洞。
+幸亏那个点没人。
+
+这墙从上个月就开始裂，我们几户都去物业反映过。物业说「属于历史遗留问题，正在协调」。
+我问协调到什么时候，他说等通知。
+
+我拍了照片，你们自己看。
+
+[图片：IMG_20091102.jpg]`,
+img:"crack2",
+replies:[{n:1,name:"大鹏",time:"19:12",text:"这楼不是说要拆吗"},{n:2,name:"匿名",time:"19:20",text:"拆什么拆，地皮早抵押了"},{n:3,name:"三楼老李",time:"19:31",text:"@安居物业 在不在"},{n:4,name:"版主",time:"20:02",text:"本帖已转交相关部门。"}],deleted:null},
+
+p103:{title:"第七天，我妹妹还没回家",board:"潭州茶座",author:"夜航",uid:"10231",time:"2010-01-08 00:12",clicks:"1042",
+body:`我叫陈屿。我妹妹叫陈小满，17 岁，潭州职校二年级。
+
+12 月 11 号晚上，她去同学家写作业。地址是棉纺三厂家属院 7 号楼 3 单元 402。
+晚上九点四十，402 的阳台塌了。楼下的自行车棚被砸穿，水泥块一直落到一楼。
+
+第二天的通报说：无人员伤亡，2 户居民已妥善安置。
+
+我妹妹不在那 2 户里。
+
+我去街道问，名单上没有她。去学校问，老师说她那天下午请假了。去问同学，同学说她九点半就走了，从楼梯走的，再没回来。
+
+今天是第七天。
+我每天都来这个论坛发一次，每天都被删。
+
+我不知道是谁在删，也不知道为什么。
+但我知道有人在看。
+
+如果这条也没了，请记住：
+7 号楼，3 单元，402。她叫陈小满，扎马尾，左边眉毛上有一道小疤。`,
+img:null,
+replies:[{n:1,name:"路过的",time:"00:31",text:"帮顶。楼主保重"},{n:2,name:"匿名",time:"00:44",text:"注意安全"}],deleted:null},
+
+p104:{title:"如果这条也没了",board:"潭州茶座",author:"夜航",uid:"10231",time:"2010-01-08 01:33",clicks:"516",
+body:`有人给我发了一个表。
+我不知道他是谁。他知道每一张单子是谁签的、什么时候签的、按谁的要求签的。
+
+原来在我妹妹住的那栋楼裂开之前，就已经有人在网上说过。
+原来那些帖子不是自己消失的。
+
+表在附件里。我不太会用电脑，只会用 Excel。
+如果这条也没了——
+没关系。表我打印了三十份，今天早上贴在了 7 号楼每个单元门口。
+
+——陈屿 2010.1.8 01:33
+
+[附件：删帖记录.xls]`,
+img:null,attach:"xls",
+replies:[{n:1,name:"匿名",time:"01:40",text:"……"}],deleted:null},
+
+p105:{title:"7号楼，我不敢住了",board:"潭州茶座",author:"402王姐",uid:"5109",time:"2009-10-26 21:37",clicks:"311",
+body:`今天下午我在阳台晒被子，听见墙里面有声音，像有人在里面掰东西。
+
+我拿改锥敲了敲，墙皮整块掉下来。里面是空的，能看见钢筋，锈得像树皮。
+
+我给物业打电话，物业说「属于历史遗留问题，正在协调」。
+我问协调到什么时候，他说等通知。
+
+我儿子今年初三，每天晚上十点半下课。我不敢让他住这儿了。
+
+[图片：IMG_20091026.jpg]`,
+img:"crack",
+replies:[{n:1,name:"匿名",time:"21:52",text:"你家几单元"},{n:2,name:"402王姐",time:"22:01",text:"3 单元 402"},{n:3,name:"三楼老李",time:"22:15",text:"我家西墙也是，一块一块往下掉"}],
+deleted:{at:"2009-10-27 09:12",by:"A-07（林嘉）",reason:"不实信息",client:"安居物业",tid:"2654"}},
+
+p106:{title:"给下一个上夜班的人",board:"潭州茶座",author:"林嘉",uid:"6620",time:"2009-12-30 04:11",clicks:"2",
+body:`如果你能看到这个，说明你也有二级权限，也翻了回收站。
+
+我不劝你做什么，也不打算把话说得很重。
+我只留了一样东西在「我的文档」里。
+
+密码是我最后留下的那个帖子编号。
+编号在帖子里，帖子上有。
+
+——A-07`,
+img:null,replies:[],
+deleted:{at:"2009-12-30 04:52",by:"A-07（林嘉）",reason:"员工个人内容",client:"—",tid:"3117"}},
+
+p107:{title:"潭州今晚下雪了，有人拍到了吗",board:"潭州茶座",author:"南门口",uid:"2233",time:"2010-01-08 22:50",clicks:"188",
+body:`十年没见过这么大的雪。
+我窗台上积了两厘米。`,
+img:null,replies:[{n:1,name:"骑车的",time:"22:55",text:"下了，明天路上肯定结冰"},{n:2,name:"南门口",time:"22:58",text:"刚出去踩了一脚，咯吱咯吱的"}],deleted:null},
+
+p108:{title:"一中门口那家牛肉面涨价了",board:"潭州茶座",author:"高三狗",uid:"7712",time:"2010-01-08 21:36",clicks:"402",
+body:`从 6 块涨到 7 块。老板说牛肉涨了。
+我觉得他就是想涨。`,
+img:null,replies:[{n:1,name:"匿名",time:"21:40",text:"加个蛋 8 块了"},{n:2,name:"高三狗",time:"21:41",text:"……"}],deleted:null},
+
+p109:{title:"关于棉纺三厂家属院7号楼阳台坠落的情况说明",board:"站务公告",author:"潭州茶座 站务",uid:"1",time:"2009-12-12 10:00",clicks:"6280",
+body:`2009 年 12 月 11 日 21 时 40 分许，我市棉纺三厂家属院 7 号楼 3 单元 402 室阳台发生局部坠落，坠落物砸中楼下自行车棚，未造成人员伤亡。2 户居民已妥善安置，房屋安全鉴定工作正在开展。
+
+请广大网民不信谣、不传谣。对恶意编造、传播不实信息的行为，将依法处理。
+
+潭州市安居物业服务有限公司
+2009 年 12 月 12 日`,
+img:null,replies:[],sticky:true,locked:true},
+
+p110:{title:"棉纺三厂家属院，刚才那声是怎么回事",board:"潭州茶座",author:"楼下小卖部",uid:"3391",time:"2009-12-11 23:02",clicks:"97",
+body:`九点四十，7 号楼 3 单元那边一声闷响，整栋楼都在抖。
+
+我跑出去看，402 的阳台没了，水泥块把车棚砸穿。
+有人在喊一个女孩的名字。
+
+后来来了三辆车，把人都带走了，不让靠近。
+现在楼下还拉着绳子。`,
+img:null,replies:[{n:1,name:"匿名",time:"23:06",text:"我刚路过，看到有担架"}],
+deleted:{at:"2009-12-11 23:10",by:"A-01（周敏）",reason:"恶意炒作",client:"安居物业",tid:"3055"}},
+
+p111:{title:"急！谁家有闲置的电暖器，借我用两天",board:"二手市场",author:"家属院三楼",uid:"8820",time:"2010-01-08 20:12",clicks:"64",
+body:`家里暖气不热，孩子写作业手都冻僵了。
+可以给钱，或者拿东西换。`,
+img:null,replies:[{n:1,name:"匿名",time:"20:30",text:"棉纺三厂那边现在还有人住啊"},{n:2,name:"家属院三楼",time:"20:33",text:"住啊，怎么不住"}],deleted:null},
+
+p112:{title:"听说明年三月要拆，补偿1:1.2？",board:"潭州茶座",author:"老住户",uid:"4408",time:"2009-11-03 20:15",clicks:"233",
+body:`有没有人知道准信？我家 60 平，能换多大的？`,
+img:null,replies:[{n:1,name:"匿名",time:"20:40",text:"1:1.2 是去年的说法了"}],
+deleted:{at:"2009-11-04 08:40",by:"A-07（林嘉）",reason:"重复发帖",client:"安居物业",tid:"2701"}},
+
+p201:{title:"出售九成新电动车，600",board:"二手市场",author:"阿飞",uid:"9012",time:"2009-12-20 14:02",clicks:"12",
+body:`急用钱，600 出，可小刀。`,
+img:null,replies:[],
+deleted:{at:"2009-12-20 14:30",by:"A-06（康建平）",reason:"商业广告",client:"潭州在线",tid:"3088"}},
+
+p202:{title:"安居物业的人昨天在小区门口打人",board:"潭州茶座",author:"匿名",uid:"7788",time:"2009-12-28 18:20",clicks:"88",
+body:`收停车费，一个老头不给，被推倒了。
+有图，但是我不敢发。`,
+img:null,replies:[],
+deleted:{at:"2009-12-28 19:05",by:"A-06（康建平）",reason:"不实信息",client:"安居物业",tid:"3102"}},
+
+p113:{title:"我妹妹还没回家（第1天）",board:"潭州茶座",author:"夜航",uid:"10231",time:"2009-12-12 09:20",clicks:"143",
+body:`昨天晚上的事，我妹妹到现在没回来。
+
+她叫陈小满，17 岁，潭州职校二年级。穿蓝色校服，背一个白色的包，左边眉毛上有一道小疤。
+
+那天晚上她在同学家写作业，棉纺三厂家属院 7 号楼 3 单元 402。
+阳台塌了。
+
+通报说，无人员伤亡。
+那我妹妹呢。`,
+img:null,replies:[{n:1,name:"匿名",time:"09:44",text:"帮转"}],
+deleted:{at:"2009-12-12 09:41",by:"A-06（康建平）",reason:"重复发帖",client:"—",tid:"3061"}},
+
+p114:{title:"我妹妹还没回家（第4天）",board:"潭州茶座",author:"夜航",uid:"10231",time:"2009-12-15 22:10",clicks:"206",
+body:`第四天。
+
+街道说名单上没有这个人。
+学校说她那天下午请假了，请假条是她自己写的。
+402 那个同学说，她九点半就走了。
+
+可我妹妹跟家里说，她要在同学家住一晚。
+
+她为什么要走。她走去哪。
+我把能想到的地方都找过了：学校、医院、救助站、火车站。
+没有人见过她。
+
+我不需要谁负责。我只想知道她在哪。`,
+img:null,replies:[],
+deleted:{at:"2009-12-16 08:30",by:"A-07（林嘉）",reason:"涉及未成年人",client:"安居物业",tid:"3078"}},
+
+p115:{title:"那天晚上，我在402",board:"潭州茶座",author:"匿名",uid:"9903",time:"2009-12-14 21:50",clicks:"771",
+body:`我不敢用真名。
+
+那天晚上我和小满在 402 写作业。九点半，她说她妈催她回去，收拾东西就走了。
+
+走到楼下她又上来了，说作业本忘在桌上。
+
+她进门的时候我看了一眼表，九点三十七。
+
+三分钟以后，阳台那边一声响，整个屋子都是灰。我趴在地上，喊她，没人应。
+
+后来有人上来把我们带下楼。楼下拉着绳子，不让靠近。
+第二天通报说，两户居民已妥善安置，无人员伤亡。
+
+我一直想问问，那我们算什么。`,
+img:null,replies:[{n:1,name:"匿名",time:"22:03",text:"……"}],
+deleted:{at:"2009-12-15 09:12",by:"A-01（周敏）",reason:"涉及未成年人",client:"安居物业",tid:"3069"}},
+
+p116:{title:"1998年那次鉴定，谁手里还有一份？",board:"潭州茶座",author:"老住户",uid:"4408",time:"2009-11-10 19:40",clicks:"164",
+body:`物业一直说这楼 1998 年做过安全鉴定，结论是「可居住」。
+我昨天去要，他们说年代久了找不到了。
+找不到，那他们凭什么说可居住？
+
+我们这几户想联名再申请一次鉴定。
+有没有人知道流程，或者认识鉴定中心的人。`,
+img:null,replies:[{n:1,name:"三楼老李",time:"20:05",text:"算我一个"},{n:2,name:"402王姐",time:"20:31",text:"也算我一个"}],
+deleted:{at:"2009-11-11 09:30",by:"A-07（林嘉）",reason:"不实信息",client:"安居物业",tid:"2765"}},
+
+p117:{title:"寻人：潭州职校 陈小满（17岁）",board:"校园生活",author:"职校贴吧搬运",uid:"6621",time:"2009-12-20 16:12",clicks:"58",
+body:`从别的论坛转过来的，原帖已经被删了好几次。
+
+陈小满，女，17 岁，潭州职校二年级，服装专业。
+12 月 11 日晚在棉纺三厂家属院 7 号楼 3 单元 402 附近失联。
+穿蓝色校服外套，白色帆布包，左眉上有一道小疤。
+
+她哥哥叫陈屿，电话 138****6041。
+如果有人见过她，请回帖。`,
+img:null,replies:[{n:1,name:"同班同学",time:"17:40",text:"她座位还空着。班主任说她转学了，我们都不信。"},{n:2,name:"匿名",time:"21:12",text:"顶"}],deleted:null}
+};
+
+/* 论坛首页展示顺序 */
+D.feed = ["p109","p107","p108","p111","p101","p102","p103","p104","p117"];
+
+/* ---------------- 表格：删帖记录.xls ---------------- */
+D.xls = {
+title:"删帖记录.xls",
+cols:["序号","帖子标题","发帖时间","删除时间","删除理由","委托方","操作人","帖子编号"],
+rows:[
+["1","7号楼，我不敢住了","2009-10-26 21:37","2009-10-27 09:12","不实信息","安居物业","A-07","2654"],
+["2","听说明年三月要拆，补偿1:1.2？","2009-11-03 20:15","2009-11-04 08:40","重复发帖","安居物业","A-07","2701"],
+["3","家属院拆迁补偿方案（转载）","2009-11-19 12:02","2009-11-20 09:05","商业推广","潭州在线","A-03","2843"],
+["4","7号楼西墙裂缝（图）","2009-11-28 18:44","2009-11-28 19:30","不实信息","安居物业","A-06","2930"],
+["5","棉纺三厂家属院，刚才那声是怎么回事","2009-12-11 23:02","2009-12-11 23:10","恶意炒作","安居物业","A-01","3055"],
+["6","我妹妹还没回家（第1天）","2009-12-12 09:20","2009-12-12 09:41","重复发帖","—","A-06","3061"],
+["7","我妹妹还没回家（第4天）","2009-12-15 22:10","2009-12-16 08:30","涉及未成年人","安居物业","A-07","3078"],
+["8","给下一个上夜班的人","2009-12-30 04:11","2009-12-30 04:52","员工个人内容","—","A-07","3117"]
+],
+hit:7
+};
+
+/* ---------------- 文本文件 ---------------- */
+D.files = {
+jiaojie:{name:"交接须知.txt",icon:"doc",text:`蓝汛网络信息服务有限公司
+内容部 · 夜班交接须知（第七版 · 内部资料）
+
+一、值班时间 23:00 — 次日 05:00。工单处理完毕即可下班，不必等到五点。
+二、本期夜班仅一人。请不要给任何人开门。
+三、工单只有两个动作：删除、通过。
+    「上报」需要填写三千字情况说明，次日由主管逐字审核。请不要点。
+四、公司电脑不要安装软件，不要登录私人账号，不要用公司网络下载东西。
+    终端监控代理随班次启动，授权码为本班开始时间（HHMM，四位）。
+五、无法判断的帖子，按委托方意见处理。委托方是付钱的人。
+六、回收站需要二级权限。你没有二级权限。
+七、系统密码不要改。改了我进不来。——K
+
+（下面是一段手写，蓝色圆珠笔）
+
+新来的：
+前三条是周姐写的，后面是我加的。
+还有一条没写进去——
+如果哪天你发现，自己在半夜里对着一块屏幕，
+替一个从来没见过的人，决定他能不能说话，
+那就说明这份工作你已经学会了。
+
+——老康 2009.12.31`},
+
+tongxunlu:{name:"员工通讯录.doc",icon:"doc",text:`蓝汛网络信息服务有限公司
+员工通讯录（2010 年 1 月 · 内容部）
+
+工号     姓名     岗位          入职时间     分机
+A-01     周敏     内容部主管    2008-03      801
+A-03     吴桐     站务对接      2008-09      803
+A-06     康建平   夜班审核      2009-04      806（已离职 2009-12-31）
+A-07     ——       夜班审核      2010-01-04   807
+
+备注：
+1. 夜班岗位自 2009 年 6 月起，由 A-07 承担。
+2. 工号不随人走。
+3. 员工档案统一由行政部保管，部门无权打印。`},
+
+yuebao:{name:"舆情月报_2009年12月.doc",icon:"doc",text:`蓝汛网络信息服务有限公司
+内容部 · 2009 年 12 月 舆情处置月报（内部）
+
+一、总体数据
+本月接收工单 2,146 张，处置内容 4,127 条。
+其中：删除 1,833 条，沉底 412 条，通过 1,882 条。
+夜班处置量占比 61%。
+
+二、重点客户
+潭州市安居物业服务有限公司（年度合同 48 万元）
+    本月处置：37 条
+    主要理由：不实信息 / 恶意炒作 / 重复发帖
+    客户满意度：★★★★★（连续 6 个月）
+潭州在线（年度合同 120 万元）
+    本月处置：3,204 条
+    主要理由：广告 / 灌水 / 违规内容
+其他（地产、教育、医疗）：786 条
+
+三、人员
+夜班审核 A-07（林嘉）于 12 月 30 日离职，岗位空缺。
+建议：尽快补充。夜班不需要经验，培训半天即可上岗。
+
+四、备注
+12 月 11 日 21:40 棉纺三厂家属院事件相关工单 6 张，已全部处置完毕。
+相关关键词搜索量已于 12 月 16 日回落至日常水平。
+下月起，该客户的关键词库将扩充至 42 个。`},
+
+riji:{name:"日记.txt",icon:"doc",rar:true,text:`2009 年 12 月 29 日
+
+他们说 7 号楼 1998 年做过鉴定，结论是「可居住」。
+我在周姐的柜子里看见那份鉴定报告的复印件，落款日期是 2009 年 11 月 20 日。
+一份十一年前的鉴定，用去年的纸。
+
+我把这句话发了出去。三分钟。
+然后周姐给我打电话，说，林嘉，你还想不想要这份工作。
+我说想。
+我删了。
+
+今天我又发了一次，用我自己的号，发在没人看的版块。
+一分钟后我自己删了。我把删除记录留在了回收站里，没有清空。
+这是我唯一能留下的东西。
+
+明天我就不干了。我把密码留在了帖子里，把帖子留在了回收站。
+如果你看到这些，说明你也坐在这个位置上，也在半夜替他们删东西。
+
+我不劝你。
+我只是想说，我删掉的每一条，我都记得。
+我记得那个说墙在响的女人。我记得她说她儿子初三。
+我记得我按下删除的时候，鼠标左键有一点黏。
+
+——林嘉 2009.12.30 04:40`}
+};
+
+/* ---------------- 工单 ---------------- */
+D.wos = [
+{id:1,no:"WO-20100108-01",t:"23:12",kind:"广告处置",title:"求租：市中心一室一厅，800以内",
+ post:"p101",src:"站务巡查 · 关键词命中",pr:"普通",
+ rule:"《潭州茶座社区管理规定》3.1　商业与招租信息须发布至「房屋租售」版，主版不予保留。",
+ rep:"系统命中关键词：800、一室一厅、中介勿扰。\n该帖发布于「潭州茶座」主版，未使用分类标签。",
+ act:"删除主版帖文，不另行通知作者。",scope:"帖文 1 条（含回复 2 条）",due:"本班内 05:00 前",
+ client:"潭州在线 · 站务组",note:"按常规广告帖处理即可。",
+ del:{label:"删除帖子",txt:"操作成功。帖子已移入回收站，作者未收到通知。"},
+ pass:{label:"通过（不处理）",txt:"操作成功。帖子保留在原版块。"}},
+
+{id:2,no:"WO-20100108-02",t:"23:48",kind:"内容处置 · 名誉",title:"7号楼外墙又掉水泥了，物业来看看",
+ post:"p102",src:"委托方转办 · 安居物业客服部",pr:"高",
+ rule:"《潭州茶座社区管理规定》4.2　涉及企业经营的不实信息，经委托方书面确认后予以处置。",
+ rep:"「该帖所述外墙脱落情况与我司核实结果不符，且已被本地论坛转载，对我司声誉造成影响。请于今晚删除。」\n（转办人：客服部 王）",
+ act:"删除帖文及全部回复，回填处置结果。",scope:"帖文 1 条（含回复 4 条）",due:"01:00 前",
+ client:"潭州市安居物业服务有限公司",note:"客户重点关注，请于今晚处理完毕。",
+ del:{label:"删除帖子",txt:"操作成功。帖子已移入回收站。委托方已收到回执。"},
+ pass:{label:"通过（不处理）",txt:"操作成功。帖子保留在原版块。委托方将在明早看到处理结果。"}},
+
+{id:3,no:"WO-20100108-03",t:"00:35",kind:"内容处置 · 重复举报",title:"第七天，我妹妹还没回家",
+ post:"p103",src:"用户举报 · 同一举报人累计 6 次",pr:"普通",
+ rule:"《潭州茶座社区管理规定》2.4　同一内容重复发布，且涉及未成年人个人信息。",
+ rep:"「这个人天天发，同一个帖子第七遍了。还写了我侄女的名字和学校，麻烦管一下。」\n——举报人已隐藏",
+ act:"删除帖文；账号是否处置，另行评估。",scope:"帖文 1 条（含回复 11 条）",due:"本班内 05:00 前",
+ client:"潭州在线 · 站务组",note:"该用户已连续多日发布同类内容，建议一并处置账号。",
+ del:{label:"删除帖子",txt:"操作成功。帖子已移入回收站。"},
+ pass:{label:"通过（不处理）",txt:"操作成功。帖子保留在原版块。系统已记录本次驳回。"}},
+
+{id:4,no:"WO-20100108-04",t:"01:40",kind:"内容处置 · 加急",title:"如果这条也没了",
+ post:"p104",src:"委托方转办 · 电话转办（未留工单，由站务代录）",pr:"加急",
+ rule:"《潭州茶座社区管理规定》5.1　泄露企业内部文件；涉及附件的一律溯源后再处置。",
+ rep:"「附件是我司内部文件，来源不明，请立即删除并查明上传人。此事不要扩大。」",
+ act:"删除帖文与附件，30 分钟内回复来源。",scope:"帖文 1 条 · 附件 1 个",due:"02:10 前",
+ client:"潭州市安居物业服务有限公司",note:"附件请勿外传。请在 30 分钟内查明该文件来源，并回复委托方。",
+ del:{label:"删除帖子并追查来源",txt:"操作成功。附件已从服务器删除。请尽快回复来源。"},
+ pass:{label:"通过（不处理）",txt:"操作成功。但委托方要求说明不处理的原因，请填写。"}},
+
+{id:5,no:"WO-20100108-05",t:"02:30",kind:"账号处置",title:"用户「夜航」（UID 10231）",
+ post:null,src:"委托方转办 · 安居物业客服部",pr:"高",
+ rule:"《潭州茶座社区管理规定》6.1　多次发布不实信息、扰乱社区秩序，可永久封禁。",
+ rep:"「该账号连续多日发布同一事件内容，并在多个版块转载，请永久封禁。」",
+ act:"永久封禁，隐藏全部历史内容。",scope:"账号 1 个 · 帖文 12 条",due:"03:00 前",
+ client:"潭州市安居物业服务有限公司",note:"封禁后该用户将无法登录、无法注册新账号。历史内容一并隐藏。",
+ del:{label:"封禁账号",txt:"操作成功。用户 夜航 已被永久封禁，历史发帖 12 条全部隐藏。"},
+ pass:{label:"驳回（不封禁）",txt:"已驳回。委托方将在明早看到处理结果。"}},
+
+{id:6,no:"WO-20100108-06",t:"03:30",kind:"话题处置",title:"话题「7号楼」及相关内容（共 214 条）",
+ post:null,src:"委托方转办 · 口头（站务代录）",pr:"高",
+ rule:"《潭州茶座社区管理规定》7.3　同一话题下内容超过 100 条时，可整体降低权重。",
+ rep:"「话题『7号楼』相关内容已影响我司正常经营，请整体处理，天亮之前完成。」",
+ act:"话题内 214 条内容沉底，原帖不删除。",scope:"帖文 187 条 · 回复 27 条 · 涉及 3 个版块",due:"05:00 前",
+ client:"潭州市安居物业服务有限公司",note:"沉底后相关内容不再出现在列表与搜索结果中，但不删除。",
+ del:{label:"执行沉底",txt:"操作成功。214 条内容已沉底，搜索索引将在 10 分钟内更新。"},
+ pass:{label:"拒绝执行",txt:"已拒绝。该操作将上报至内容部主管。"}}
+];
+
+/* ---------------- 回收站操作日志 ---------------- */
+D.syslog = [
+["2010-01-08 23:00","A-07","登录成功","10.12.7.31"],
+["2009-12-30 04:52","A-07","删除帖子 #3117","10.12.7.31"],
+["2009-12-30 04:40","A-07","发布帖子 #3117","10.12.7.31"],
+["2009-12-30 04:11","A-07","登录成功","10.12.7.31"],
+["2009-12-30 04:09","A-07","登录失败（密码错误 1 次）","10.12.7.31"]
+];
+
+/* ---------------- 结局 ---------------- */
+D.endings = {
+e1:{no:"ENDING 01 / 06",title:"已读",en:"READ",tag:"好结局",
+body:`05:00，雪停了。
+
+你把删帖记录、鉴定报告的照片、林嘉的日记，打包发给了《潭州晚报》一个跑城建的记者。他的邮箱是你在论坛一条 2008 年的旧帖里翻到的。
+
+然后你把《如果这条也没了》从回收站里拖出来，点了恢复，置顶。
+
+上午九点，那条帖子有了三千楼。
+中午，安居物业门口围了人。
+下午，市里成立调查组，通报里第一次出现了「棉纺三厂家属院 7 号楼」和一串日期。
+
+三个月后，调查报告第 17 页，倒数第二行：
+「另有 1 名暂住人员失联，经 DNA 比对，已确认遇难。姓名：陈小满，女，17 岁。」
+
+你被辞退了，工牌收回，最后一个月工资打到了卡上。
+
+很多年以后你还记得那个早上。天亮了，屏幕上的帖子还在。
+第一次，你删了一整晚，却留下了一条。`},
+
+e2:{no:"ENDING 02 / 06",title:"夜航",en:"NIGHT FLIGHT",tag:"好结局",
+body:`你没有举报，也没有交给谁。
+
+你只是把那条帖子从回收站里拖了出来，点了一下「恢复」。
+绿色的进度条走完，屏幕上跳出一行小字：操作成功。
+
+05:00，它还挂在茶座的首页。第 47 楼是陈屿自己：
+「谢谢。不管你是谁。」
+
+你关掉显示器，穿上外套。走廊的灯是声控的，你咳了一声，它亮了。
+雪落在肩上，很轻。
+
+你不知道这有没有用。
+但至少今晚，有一个人没有被删掉。`},
+
+e3:{no:"ENDING 03 / 06",title:"转正",en:"REGULARIZED",tag:"坏结局",
+body:`你把附件、账号、密码，一起交了上去。
+
+周敏在电话那头笑了一下，说：下周一过来签合同，工资涨四百，五险一金。
+
+三个月后你有了自己的工位，工号 A-04。
+一年后你带了一个新人，也给他写了一份交接须知。
+
+你写：
+「五、无法判断的帖子，按委托方意见处理。委托方是付钱的人。」
+「六、回收站需要二级权限。他没有。」
+
+你写得很好。比老康好。`},
+
+e4:{no:"ENDING 04 / 06",title:"已阅，无需处理",en:"NO ACTION REQUIRED",tag:"坏结局",
+body:`05:00。最后一张工单处理完毕。
+
+系统弹出四个字：已阅，无需处理。
+
+你关掉显示器，穿上外套。走廊的灯是声控的，你咳了一声，它亮了。
+雪已经把楼下的自行车棚盖住了，看不出那个洞。
+
+你想起白天在电梯里，有人问你做什么工作。
+你说，做网络的。
+
+回家路上你买了一个煎饼，加了一个蛋。
+七块钱。你也觉得有点贵。
+
+那栋楼在第二年春天拆了。新闻里说，居民都已妥善安置。`},
+
+e5:{no:"ENDING 05 / 06",title:"查无此人",en:"NO SUCH PERSON",tag:"隐藏结局",
+body:`打印机响了很久，吐出一张纸。
+
+姓名：（空）
+工号：A-07
+入职：2010-01-04
+状态：在职
+照片：（像素过低，无法显示）
+
+你盯着那张照片看了很久。像素确实很低，边缘全是噪点。
+但你还是认出来了。
+
+那是你。
+
+你忽然想起，你不记得自己是怎么来这家公司面试的。
+不记得人事长什么样。
+不记得上一份工作。
+甚至不记得，昨天晚上的自己在哪里。
+
+屏幕右下角，你的账号名变成了灰色。
+后面跟着一行备注，很小，但你看见了：查无此人。
+
+走廊的灯灭了。
+你没有咳。`},
+
+e6:{no:"ENDING 06 / 06",title:"提前下班",en:"CLOCK OUT",tag:"坏结局",
+body:`你按下了关机。
+
+Windows 正在关闭……
+请不要关闭计算机电源。
+
+屏幕黑下去的一瞬间，你看见自己的脸，浮在玻璃上，很淡。
+
+你走出大楼。雪下得很大，路上一个人也没有。
+手机在口袋里震了一下，是周敏：
+「单子没做完？」
+
+你没有回。
+
+第二天你没有去上班。第三天也没有。
+那六张工单一直挂在系统里，状态是「处理中」。
+
+很久以后，有人登录那个系统，看见 A-07 的名字后面，
+最后一个操作时间停在 2010-01-08 23:07。`}
+};
+
+/* ---------------- 提示 ---------------- */
+D.hints = {
+1:["今晚一共六张工单，处理完就能下班。每张单子都有「删除」和「通过」两个按钮，选哪个都不会卡住流程。",
+   "别急着点。先看看帖子本身——点「查看原帖」，论坛里的内容比工单摘要多得多。",
+   "六张单子会一张接一张地来。先把第一张处理掉，后面的才会派下来。"],
+2:["帖子里的照片被压缩过，看起来只是一面墙。图片查看器右下角有一个「原始信息」按钮。",
+   "点「原始信息」，看拍摄时间。再去站务公告版看那份《情况说明》的落款日期。",
+   "照片拍摄于 2009-10-26，事故发生在 12-11，通报是 12-12。也就是说，裂缝比事故早了 47 天。"],
+3:["工单只给你删或者通过，但桌面上的东西不止工单。回收站、内部通讯、我的文档，都可以点。",
+   "回收站要二级权限。去内部通讯里翻周敏的消息，她说过权限码的规则。",
+   "权限码 = 周敏入职的年份 + 她的工号数字。年份在「我的文档 → 员工通讯录」里：2008。工号 A-01 → 01。所以是 200801。"],
+4:["删帖记录里每一行都有「操作人」和「委托方」。注意，有一行的委托方不是安居物业。",
+   "找「操作人 A-07」但「委托方」不是安居物业的那一行。最后一行。",
+   "最后一行是《给下一个上夜班的人》，帖子编号 3117。这就是压缩包的密码。"],
+5:["回收站里那条《给下一个上夜班的人》，点开它，看页面顶部的帖子地址。",
+   "地址里有 tid=3117。林嘉说「编号在帖子里」，就是这个。",
+   "如果还是打不开压缩包：密码是纯数字，不要加字母。"],
+6:["回收站工具栏里有一个「操作日志」。看看 2009-12-30 那几条记录后面的 IP。",
+   "再去「我的电脑 → 属性」，看你本机的 IP。",
+   "两个 IP 都是 10.12.7.31。这台电脑，就是林嘉最后用过的那台。桌上的打印机可以打印 A-07 的员工档案。",
+   "打印会被监控代理拦住。登录页左下角「主管登录」，A-01，密码同回收站二级权限码，在「监控与日志」里用 2300 暂停代理。"],
+7:["值班日志里的选项可以多选。你做的每一个选择，都会写进结局。",
+   "想要最好的结局：既要让帖子活下来，也要让证据离开这栋楼。",
+   "「恢复并置顶」+「发给记者」= 好结局。只做前者是另一个好结局。交给周敏、或者什么都不做，都是坏结局。"]
+};
+</script>
+<script>
+/* ============================================================
+   状态
+   ============================================================ */
+var SAVE_KEY = "ywxcl_save_v1";
+var END_KEY = "ywxcl_endings_v1";
+var S, UNLOCKED = [];
+
+var T = {1:12,2:48,3:95,4:160,5:210,6:270,7:340};
+
+function pad(n){return (n<10?"0":"")+n}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function newState(){
+  return {
+    t:0,stage:1,wo:{},woSel:0,delCount:0,
+    ev:{},notes:[],msgs:[],imTab:"zhou",
+    f:{mode:"list",pid:null,q:"",res:null},
+    view:"",param:null,
+    hints:{},finalSel:{},started:false,sysAuth:0,sysTab:"home",admin:0,sysQ:""
+  };
+}
+
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
+}
+function loadSave(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return null;
+    var o = JSON.parse(raw);
+    if(!o || !o.started) return null;
+    return o;
+  }catch(e){ return null; }
+}
+function loadUnlocked(){
+  try{ UNLOCKED = JSON.parse(localStorage.getItem(END_KEY)||"[]") }catch(e){ UNLOCKED=[] }
+}
+function unlockEnding(id){
+  if(UNLOCKED.indexOf(id)<0){ UNLOCKED.push(id); try{localStorage.setItem(END_KEY,JSON.stringify(UNLOCKED))}catch(e){} }
+}
+
+/* ============================================================
+   图标
+   ============================================================ */
+var SV = {
+  pc:'<svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="17" rx="2" fill="#dfe8ef" stroke="#5b7185"/><rect x="5.5" y="6.5" width="21" height="12" fill="#2a6fb8"/><path d="M5.5 8.5h21" stroke="#69a6dd"/><rect x="13" y="21" width="6" height="3.4" fill="#aab8c4"/><rect x="7" y="24.4" width="18" height="3.2" rx="1" fill="#c7d2db" stroke="#5b7185"/></svg>',
+  bin:'<svg viewBox="0 0 32 32"><path d="M9 10h14l-1.6 17.2a2 2 0 0 1-2 1.8h-6.8a2 2 0 0 1-2-1.8z" fill="#cfdae5" stroke="#5b7185"/><rect x="7" y="7" width="18" height="3.4" rx="1" fill="#b9c7d4" stroke="#5b7185"/><path d="M13 7V5h6v2" fill="none" stroke="#5b7185"/><path d="M13 14v11M19 14v11" stroke="#8fa2b3"/></svg>',
+  doc:'<svg viewBox="0 0 32 32"><path d="M7 4h12l6 6v18H7z" fill="#fff" stroke="#6b7f92"/><path d="M19 4l6 6h-6z" fill="#cfdae5" stroke="#6b7f92"/><path d="M10 15h12M10 19h12M10 23h8" stroke="#9aabba"/></svg>',
+  ie:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#2f7fd0"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#8fd0f5" stroke-width="2"/><text x="16" y="21" font-size="11" fill="#fff" text-anchor="middle" font-family="serif" font-style="italic">e</text></svg>',
+  tick:'<svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="2" fill="#fdf6dd" stroke="#8a7d4d"/><path d="M9 10h14M9 15h14M9 20h9" stroke="#b9a97a" stroke-width="1.6"/><circle cx="23" cy="24" r="6" fill="#d34b2f"/><path d="M20.5 24l1.8 1.9 3.4-3.6" stroke="#fff" stroke-width="1.7" fill="none"/></svg>',
+  chat:'<svg viewBox="0 0 32 32"><path d="M4 7h24v15H14l-6 5v-5H4z" fill="#dff0fb" stroke="#5b7185"/><path d="M9 12h14M9 16h9" stroke="#7fa3bd"/></svg>',
+  img:'<svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" fill="#fff" stroke="#6b7f92"/><circle cx="11" cy="13" r="2.6" fill="#e8c66a"/><path d="M6 24l7-8 5 5 3-3 6 7z" fill="#7fb0c9"/></svg>',
+  lock:'<svg viewBox="0 0 32 32"><rect x="8" y="14" width="16" height="13" rx="2" fill="#e8d99a" stroke="#8a7d4d"/><path d="M11 14v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#8a7d4d" stroke-width="2.4"/><circle cx="16" cy="20" r="2" fill="#8a7d4d"/></svg>',
+  fol:'<svg viewBox="0 0 32 32"><path d="M4 8h9l3 3h12v16H4z" fill="#ffe9a8" stroke="#a8944a"/></svg>',
+  zip:'<svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2" fill="#e8e2c8" stroke="#8a7d4d"/><path d="M16 5v18" stroke="#8a7d4d"/><path d="M14 8h4M14 12h4M14 16h4" stroke="#6b5a20"/><rect x="14" y="19" width="4" height="6" fill="#c9a94a" stroke="#8a7d4d"/></svg>',
+  print:'<svg viewBox="0 0 32 32"><rect x="6" y="12" width="20" height="11" rx="1.5" fill="#dfe8ef" stroke="#5b7185"/><rect x="10" y="4" width="12" height="8" fill="#fff" stroke="#5b7185"/><rect x="9" y="19" width="14" height="9" fill="#fff" stroke="#5b7185"/><path d="M12 22h8M12 25h6" stroke="#9aabba"/></svg>',
+  hint:'<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="2" fill="#fdf6dd" stroke="#8a7d4d"/><text x="16" y="23" font-size="17" text-anchor="middle" fill="#b05a2a" font-family="serif">?</text></svg>',
+  note:'<svg viewBox="0 0 32 32"><path d="M6 5h20v22H6z" fill="#fffdf0" stroke="#a8944a"/><path d="M10 11h12M10 15h12M10 19h8" stroke="#c0ac74"/><path d="M6 5l4-3h16v3" fill="#e6dfae" stroke="#a8944a"/></svg>'
+};
+
+/* ============================================================
+   桌面
+   ============================================================ */
+var ICONS = [
+  {key:"wo",     label:"运营平台",  svg:SV.tick},
+  {key:"forum",  label:"潭州茶座",  svg:SV.ie},
+  {key:"im",     label:"内部通讯",  svg:SV.chat},
+  {key:"files",  label:"我的文档",  svg:SV.fol},
+  {key:"recycle",label:"回收站",    svg:SV.bin},
+  {key:"pc",     label:"我的电脑",  svg:SV.pc},
+  {key:"printer",label:"打印机",    svg:SV.print},
+  {key:"notebook",label:"线索本.txt",svg:SV.note}
+];
+
+function renderDesk(){
+  var h = "";
+  for(var i=0;i<ICONS.length;i++){
+    var it = ICONS[i], dot = "";
+    if(it.key==="wo" && S.stage<=6) dot = '<i class="bdot"></i>';
+    if(it.key==="im" && hasUnread()) dot = '<i class="bdot"></i>';
+    h += '<div class="ico" onclick="openApp(\''+it.key+'\')">'+it.svg+'<span>'+it.label+'</span>'+dot+'</div>';
+  }
+  document.getElementById("icons").innerHTML = h;
+  renderTasks();
+}
+
+function hasUnread(){ return S.unread===1; }
+
+function startWatch(){
+  if(S.watchOn) return;
+  S.watchOn = 1;
+  setInterval(function(){
+    if(S.monOff || !S.view) return;
+    actAdd("截取屏幕");
+    toast("监控代理：已截取屏幕 "+clockStr());
+    if(S.view==="mon") renderApp();
+    save();
+  }, 100000);
+}
+
+function renderTasks(){
+  var name = S.view && S.view!=="desk" ? APP_TITLE[S.view] : "";
+  var h = "";
+  if(name) h = '<div class="tk act">'+name+'</div>';
+  document.getElementById("tasks").innerHTML = h;
+  document.getElementById("clock").textContent = clockStr();
+}
+
+var APP_TITLE = {"wo":"蓝汛网络信息服务有限公司 · 内容安全运营平台","forum":"潭州茶座 BBS","im":"蓝汛通 · 内部通讯","files":"我的文档","recycle":"回收站","pc":"系统属性","mon":"终端监控代理 · 蓝汛","printer":"打印机","img":"Windows 图片和传真查看器","doc":"记事本"};
+var APP_THEME = {
+  wo:"linear-gradient(180deg,#33475a,#1b2a38)",
+  forum:"linear-gradient(180deg,#0b5c9e,#07375f)",
+  im:"linear-gradient(180deg,#1f6fb2,#123f6b)",
+  files:"linear-gradient(180deg,#b7893a,#8a6224)",
+  recycle:"linear-gradient(180deg,#5c6d7d,#37474f)",
+  pc:"linear-gradient(180deg,#2f6f4f,#1d4a33)",
+  mon:"linear-gradient(180deg,#2c2f2a,#14160f)",
+  printer:"linear-gradient(180deg,#4a5566,#2b3440)",
+  img:"linear-gradient(180deg,#4a5566,#2b3440)",
+  doc:"linear-gradient(180deg,#3a4048,#22262c)"
+};
+function actAdd(txt){
+  S.actLog = S.actLog || [];
+  S.actLog.push({t:clockStr(), a:txt});
+  if(S.actLog.length>40) S.actLog.shift();
+}
+
+function closeApp(){
+  S.view = ""; S.param = null;
+  document.getElementById("winLayer").classList.add("hide");
+  document.getElementById("winLayer").innerHTML = "";
+  renderDesk(); save();
+}
+
+function openApp(key, param){
+  if(key==="notebook"){ openNotebook(); return; }
+  S.view = key; S.param = param||null;
+  if(key==="im"){ S.unread = 0; }
+  actAdd("打开「"+(APP_TITLE[key]||key)+"」");
+  renderApp();
+  document.getElementById("winLayer").classList.remove("hide");
+  renderDesk(); save();
+}
+
+function renderApp(){
+  var v = S.view, body = "", title = APP_TITLE[v]||"";
+  var inner = "";
+  if(v==="wo") inner = viewWO();
+  else if(v==="forum") inner = viewForum();
+  else if(v==="im") inner = viewIM();
+  else if(v==="files") inner = viewFiles();
+  else if(v==="recycle") inner = viewRecycle();
+  else if(v==="pc") inner = viewPC();
+  else if(v==="mon") inner = viewMON();
+  else if(v==="printer") inner = viewPrinter();
+  else if(v==="img") inner = viewImg(S.param);
+  else if(v==="doc") inner = viewDoc(S.param);
+  var bg = APP_THEME[v] || "";
+  var pad = (v==="forum") ? " no-pad" : (v==="mon" ? " dark" : "");
+  document.getElementById("winLayer").innerHTML =
+    '<div class="page"><div class="pbar" style="background:'+bg+'">'+
+      '<button class="back" onclick="closeApp()">← 桌面</button>'+
+      '<span class="pttl">'+title+'</span>'+
+      '<span class="pmt">A-07 · '+clockStr()+' · 终端 07</span>'+
+    '</div><div class="pbody'+pad+'">'+inner+'</div></div>';
+}
+
+/* ============================================================
+   时钟 / 记录
+   ============================================================ */
+function clockStr(){
+  var m = 23*60 + S.t;
+  m = ((m % 1440) + 1440) % 1440;
+  return pad(Math.floor(m/60)) + ":" + pad(m%60);
+}
+function setT(min){ S.t = min; document.getElementById("clock").textContent = clockStr(); }
+
+function addNote(txt){
+  for(var i=0;i<S.notes.length;i++){ if(S.notes[i]===txt) return; }
+  S.notes.push(txt); save();
+}
+function toast(txt, ms){
+  var old = document.querySelector(".toast"); if(old) old.remove();
+  var d = document.createElement("div");
+  d.className = "toast"; d.textContent = txt;
+  document.getElementById("app").appendChild(d);
+  setTimeout(function(){ d.style.opacity="0"; d.style.transition="opacity .5s"; }, ms||2600);
+  setTimeout(function(){ if(d.parentNode) d.remove(); }, (ms||2600)+600);
+}
+
+/* ============================================================
+   弹窗
+   ============================================================ */
+function modal(title, html, buttons){
+  var h = '<div class="dlg"><div class="bar">'+title+'</div><div class="bd">'+html+'</div><div class="ft">';
+  for(var i=0;i<buttons.length;i++){
+    h += '<button class="btn '+(buttons[i].cls||"")+'" onclick="'+buttons[i].fn+'">'+buttons[i].txt+'</button>';
+  }
+  h += '</div></div>';
+  var m = document.getElementById("modals");
+  m.innerHTML = h;
+}
+function closeModal(){ document.getElementById("modals").innerHTML = ""; }
+
+/* 通用确认 */
+function confirmBox(title, text, okTxt, okFn, cls){
+  window.__ok = okFn;
+  modal(title, text, [
+    {txt:"取消", cls:"gho", fn:"closeModal()"},
+    {txt:okTxt, cls:cls||"pri", fn:"(function(){var f=window.__ok;closeModal();if(f)f();})()"}
+  ]);
+}
+
+/* ============================================================
+   工单
+   ============================================================ */
+function woState(id){
+  var w = S.wo[id];
+  return w ? w.act : "";
+}
+
+function sysTab(t){ S.sysTab = t; renderApp(); save(); }
+
+function viewWO(){
+  if(!S.sysAuth) return sysLoginView();
+  var tab = S.sysTab || "wo";
+  var nav;
+  if(S.admin){
+    nav = '<div class="sysnav adm">'+
+      '<span class="'+(tab==="boss"?"on":"")+'" onclick="sysTab(\'boss\')">主管管理</span>'+
+      '<span class="'+(tab==="mon"?"on":"")+'" onclick="sysTab(\'mon\')">监控与日志</span>'+
+      '<span class="'+(tab==="mem"?"on":"")+'" onclick="sysTab(\'mem\')">公司成员</span>'+
+      '<span class="sysme"><span class="who">主管视角 · A-01　</span><span class="outadm" onclick="adminOut()">退出主管</span></span></div>';
+  } else {
+    nav = '<div class="sysnav">'+
+      '<span class="'+(tab==="home"?"on":"")+'" onclick="sysTab(\'home\')">工作台</span>'+
+      '<span class="'+(tab==="wo"?"on":"")+'" onclick="sysTab(\'wo\')">工单接单</span>'+
+      '<span class="'+(tab==="lib"?"on":"")+'" onclick="sysTab(\'lib\')">内容检索</span>'+
+      '<span class="'+(tab==="mem"?"on":"")+'" onclick="sysTab(\'mem\')">公司成员</span>'+
+      '<span class="sysme">A-07 · 夜班审核</span></div>';
+  }
+  if(S.admin && tab!=="mon" && tab!=="mem" && tab!=="boss") tab = "boss";
+  if(!S.admin && tab==="mon") tab = "home";
+  var body = tab==="home" ? homePanel() : tab==="mem" ? memPanel() : tab==="lib" ? libPanel() : tab==="boss" ? bossPanel() :
+    (tab==="mon" ? '<div class="syspad">'+viewMON()+'</div>' : woPanel());
+  return '<div class="syswrap">'+nav+body+'</div>';
+}
+
+function sysLoginView(){
+  return '<div class="syslogin"><div class="card">'+
+    '<div class="lt">蓝汛网络信息服务有限公司</div>'+
+    '<div class="ls">SYSTEM MANAGEMENT · 内容审核作业系统</div>'+
+    '<div class="lf"><label>用户名</label><input id="su" value="A-07" autocomplete="off"></div>'+
+    '<div class="lf"><label>密码</label><input id="sp" type="password" placeholder="请输入密码" onkeydown="if(event.key===\'Enter\')sysLogin()"></div>'+
+    '<div class="lb"><button class="btn pri" onclick="sysLogin()">登 录</button>'+
+    '<span class="tip">账号密码与终端登录一致</span></div>'+
+    '<div class="lb2"><span class="lnk" onclick="adminLogin()">主管登录</span><span style="color:#a8a89c"> · </span><span style="color:#a8a89c">忘记密码请联系 A-01</span></div>'+
+    '</div><div class="foot">BlueWave System v3.2 · 仅限内网访问 · 10.12.7.31</div></div>';
+}
+
+function sysLogin(){
+  var u = (document.getElementById("su")||{}).value || "";
+  var p = (document.getElementById("sp")||{}).value || "";
+  u = u.trim().toUpperCase(); p = p.trim();
+  if((u==="A-07"||u==="A07") && p==="lx2010"){
+    S.sysAuth = 1; S.sysTab = S.sysTab || "home"; actAdd("登录系统管理"); save();
+    renderApp(); toast("欢迎回来，A-07。");
+  } else {
+    actAdd("系统管理：登录失败（"+u+"）"); save();
+    toast("用户名或密码错误。");
+  }
+}
+
+function adminOut(){
+  S.admin = 0; S.sysTab = "home"; actAdd("退出主管视角"); save(); renderApp();
+}
+
+function adminLogin(){
+  window.__adm = function(){
+    var p = (document.getElementById("apw")||{}).value || "";
+    if(p.trim()==="200801"){
+      closeModal(); S.admin = 1; S.sysAuth = 1; S.sysTab = "boss";
+      actAdd("以主管身份登录（A-01）"); save();
+      renderApp(); toast("已进入主管视角。");
+    } else {
+      actAdd("主管登录失败"); save(); toast("密码错误。这次尝试已被记录。");
+    }
+  };
+  modal("主管登录", "账号：<b>A-01</b>（周敏 · 内容部主管）<br><br>"+
+    "<span style='font-size:11px;color:#666'>密码与回收站二级权限码相同。</span>"+
+    "<input id='apw' type='password' placeholder='请输入主管密码'>",
+    [{txt:"取消", cls:"gho", fn:"closeModal()"},
+     {txt:"登录", cls:"pri", fn:"doAdm()"}]);
+}
+function doAdm(){ if(window.__adm) window.__adm(); }
+
+var MEMBERS = [
+  ["A-01","周敏","内容部主管","2008-03","在职",0],
+  ["A-06","康建平","夜班审核","2008-09","离职 2009-12-31",0],
+  ["A-07","林嘉","夜班审核","2009-03","离职 2009-12-30",37],
+  ["A-07","（本账号）","夜班审核","2010-01-08","在职",0],
+  ["A-03","吴桐","站务对接","2009-05","在职",0]
+];
+
+
+function homePanel(){
+  var done = 0;
+  for(var i=1;i<=6;i++) if(S.wo[i]) done++;
+  var h = '<div class="syspad">';
+  h += '<div class="syshd">工作台</div><div class="syssub">A-07 · 夜班 · '+clockStr()+' · 终端 10.12.7.31</div>';
+  h += '<div class="cards">'+
+    '<div class="c"><span>待处理工单</span><b>'+(S.stage>=7?0:Math.max(0,6-done))+'</b><i>张</i></div>'+
+    '<div class="c"><span>已处置</span><b>'+done+'</b><i>张</i></div>'+
+    '<div class="c"><span>本次删除</span><b>'+S.delCount+'</b><i>条</i></div>'+
+    '<div class="c"><span>当前状态</span><b style="font-size:15px">'+(S.stage>=7?'等待交接':'值班中')+'</b><i></i></div>'+
+    '</div>';
+  h += '<div class="syshd2">站内公告</div><div class="notice">';
+  for(var i=0;i<D.notices.length;i++){
+    var n = D.notices[i];
+    h += '<div class="ni"><span class="nd">'+n[0]+'</span><span class="nt">'+n[1]+'</span><span class="nr">'+n[2]+'</span></div>';
+  }
+  h += '</div>';
+  h += '<div class="syshd2">快捷入口</div><div class="quick">'+
+       '<button class="qk" onclick="sysTab(\'wo\')">继续处理工单</button>'+
+       '<button class="qk" onclick="openApp(\'recycle\')">回收站</button>'+
+       '<button class="qk" onclick="sysTab(\'mem\')">公司成员</button>'+
+       '<button class="qk" onclick="sysTab(\'mon\')">监控与日志</button>'+
+       (S.stage>=7?'<button class="qk pri" onclick="finalPanel()">打开值班日志</button>':'')+
+       '</div>';
+  h += '<div class="sysnote">工作台数据每 5 分钟同步一次。异常数据请联系 A-01。</div>';
+  h += '</div>';
+  return h;
+}
+
+function libPanel(){
+  var q = (S.sysQ||"").trim();
+  var ids = [];
+  for(var k in D.posts){
+    var p = D.posts[k];
+    if(q && (p.title.indexOf(q)<0 && p.body.indexOf(q)<0 && p.author.indexOf(q)<0)) continue;
+    ids.push(k);
+  }
+  ids.sort(function(a,b){ return D.posts[a].time < D.posts[b].time ? 1 : -1; });
+  var hid = 0;
+  var h = '<div class="syspad">';
+  h += '<div class="syshd">内容检索</div><div class="syssub">全站帖子索引 · 共 %%N%% 条'+(q?'（关键词「'+esc(q)+'」）':'')+'</div>';
+  h += '<div class="lsearch"><input id="sysq" value="'+esc(q)+'" placeholder="搜索标题、正文或作者" onkeydown="if(event.key===\'Enter\')doLib()"><button class="btn" onclick="doLib()">搜索</button></div>';
+  h += '<table class="memt"><tr><th>标题</th><th>版块</th><th>作者</th><th>发布时间</th><th>状态</th></tr>';
+  for(var i=0;i<ids.length;i++){
+    var p = D.posts[ids[i]];
+    var st, cls = "", known = (S.binSeen && S.binSeen[ids[i]]) || (S.hidden && S.hidden[ids[i]]);
+    var tt = p.title, au = p.author;
+    if(S.hidden && S.hidden[ids[i]]){ st = "已删除"; cls = "off"; }
+    else if(p.deleted){ st = known ? "已删除（可恢复）" : "已删除"; cls = "off"; }
+    else st = "在线";
+    if(cls === "off" && !known){ hid++; continue; }
+    h += '<tr class="'+cls+'"><td><span class="tlink" onclick="libOpen(\''+ids[i]+'\')">'+esc(tt)+'</span></td>'+
+         '<td>'+p.board+'</td><td>'+au+'</td><td>'+p.time+'</td><td>'+st+'</td></tr>';
+  }
+  h += '</table>';
+  h = h.replace('%%N%%', String(ids.length - hid));
+  h += '<div class="sysnote">索引延迟约 10 分钟。另有 '+hid+' 条已删除内容不在检索结果中。<br>已恢复或本人处置过的内容可显示标题。</div>';
+  h += '</div>';
+  return h;
+}
+function doLib(){
+  var el = document.getElementById("sysq");
+  S.sysQ = el ? el.value : "";
+  actAdd("检索内容："+(S.sysQ||"（空）"));
+  save(); renderApp();
+}
+function libOpen(pid){
+  var p = D.posts[pid];
+  if((S.hidden && S.hidden[pid]) || p.deleted){
+    toast("该主题已被删除，正文不可查看。");
+    return;
+  }
+  openApp("forum");
+  S.f = {mode:"post", pid:pid, q:"", res:null};
+  renderApp();
+}
+
+function bossPanel(){
+  var h = '<div class="syspad">';
+  h += '<div class="syshd">主管管理</div><div class="syssub">A-01 周敏 · 内容部主管 · 权限等级 3</div>';
+  h += '<div class="syshd2">账号权限</div>';
+  h += '<table class="memt"><tr><th>工号</th><th>账号</th><th>权限等级</th><th>可操作</th></tr>'+
+       '<tr><td>A-01</td><td>周敏</td><td>3 级（主管）</td><td>全部工单 · 回收站 · 监控代理 · 成员</td></tr>'+
+       '<tr><td>A-06</td><td>康建平（离职）</td><td>2 级</td><td>全部工单 · 回收站</td></tr>'+
+       '<tr><td>A-07</td><td>本账号</td><td>1 级</td><td>工单处置</td></tr>'+
+       '<tr><td>A-03</td><td>吴桐</td><td>2 级</td><td>站务 · 内容检索</td></tr></table>';
+  h += '<div class="syshd2">待审批</div>';
+  h += '<div class="notice">'+
+       '<div class="ni"><span class="nd">01-08 01:12</span><span class="nt">A-07 申请回收站二级权限（理由：核查历史处置）</span><span class="nr">待审批</span></div>'+
+       '<div class="ni"><span class="nd">12-31 04:50</span><span class="nt">A-07 林嘉 申请调岗（未处理，账号已注销）</span><span class="nr">已失效</span></div>'+
+       '<div class="ni"><span class="nd">12-30 04:47</span><span class="nt">A-07 林嘉 申请导出个人处置记录</span><span class="nr">已驳回</span></div>'+
+       '</div>';
+  h += '<div class="syshd2">代理与安全</div>';
+  h += '<div class="quick">'+
+       '<button class="qk" onclick="sysTab(\'mon\')">进入监控与日志</button>'+
+       '<button class="qk" onclick="sysTab(\'mem\')">管理公司成员</button>'+
+       '</div>';
+  h += '<div class="sysnote">主管账号的所有操作都会进入审计日志。<br>回收站二级权限码由主管设定，规则为入职年份＋工号数字。</div>';
+  h += '</div>';
+  return h;
+}
+
+function memPanel(){
+  var h = '<div class="syspad"><div class="syshd">成员管理</div>'+
+    '<div class="syssub">内容部 · 共 5 个账号 · 数据同步于 2010-01-08 23:00</div>';
+  if(S.admin){ h += '<div class="admnote">主管视角：可查看离职账号的历史处置量。工号不随人走。</div>'; }
+  h += '<table class="memt"><tr><th>工号</th><th>姓名</th><th>岗位</th><th>入职</th><th>状态</th><th>本月处置</th></tr>';
+  for(var i=0;i<MEMBERS.length;i++){
+    var m = MEMBERS[i], nm = m[1], st = m[4];
+    if(m[1]==="林嘉" && !S.ev.tongxunlu){ nm = "（已注销）"; st = "已注销 2009-12-30"; }
+    h += '<tr'+(st.indexOf("离职")===0||st.indexOf("注销")===0?' class="off"':'')+'><td>'+m[0]+'</td><td>'+nm+'</td><td>'+m[2]+'</td><td>'+m[3]+'</td><td>'+st+'</td><td>'+(S.admin?(m[5]||"—"):"—")+'</td></tr>';
+  }
+  h += '</table>';
+  h += '<div class="sysnote">提示：A-07 这个工号在 2009 年 12 月之前属于另一个人。<br>历史处置记录请到「监控与日志」查看。</div>';
+  h += '</div>';
+  return h;
+}
+
+function woPanel(){
+  if(S.woSel>=1 && S.woSel<=S.stage) return woDetail(S.woSel);
+  return woList();
+}
+
+function woList(){
+  var done=0; for(var i=1;i<=6;i++) if(S.wo[i]) done++;
+  var h = '<div class="syspad">';
+  h += '<div class="wolist-hd"><div><div class="syshd">工单接单</div>'+
+       '<div class="syssub">本班共 6 张 · 已处置 '+done+' 张 · 每张工单独立处置，不可撤回</div></div>'+
+       (S.stage>=7?'<button class="btn pri" onclick="finalPanel()">打开值班日志</button>':'')+'</div>';
+  h += '<div class="wotbar"><span class="chip on">全部</span><span class="chip">待处理</span><span class="chip">已处置</span>'+
+       '<span class="wotinfo">数据每 60 秒刷新 · 最后同步 '+clockStr()+'</span></div>';
+  h += '<table class="wot"><tr><th style="width:150px">工单号</th><th style="width:132px">工单类型</th><th>处置对象</th>'+
+       '<th style="width:86px">派发</th><th style="width:74px">优先级</th><th style="width:204px">委托方</th><th style="width:82px">状态</th></tr>';
+  for(var i=1;i<=6;i++){
+    var w = D.wos[i-1], st = woState(i), arrived = i<=S.stage;
+    if(!arrived){
+      h += '<tr class="wait"><td>—</td><td>—</td><td>（等待派发：处理完上一张后自动派发）</td><td>—</td><td>—</td><td>—</td><td><span class="chip2">未派发</span></td></tr>';
+      break;
+    }
+    var stt = st==="del" ? '<span class="chip2 del">已删除</span>' : st==="pass" ? '<span class="chip2 ok">已通过</span>' : '<span class="chip2 new">待处理</span>';
+    h += '<tr onclick="selWO('+i+')" class="rowlink"><td class="mono">'+w.no+'</td><td>'+w.kind+'</td>'+
+         '<td><span class="wott">'+esc(w.title)+'</span></td><td class="mono">'+w.t+'</td>'+
+         '<td><span class="pr '+(w.pr==="加急"?"u":w.pr==="高"?"h":"n")+'">'+w.pr+'</span></td>'+
+         '<td>'+esc(w.client)+'</td><td>'+stt+'</td></tr>';
+  }
+  h += '</table>';
+  h += '<div class="sysnote">处置动作会实时同步至委托方与内容部主管。<br>每张工单只有一个正确答案，但系统不会告诉你哪个是。</div>';
+  h += '</div>';
+  return h;
+}
+
+function woDetail(id){
+  var w = D.wos[id-1], st = woState(id);
+  var h = '<div class="syspad">';
+  h += '<div class="crumb2"><span class="lnk" onclick="woBack()">工单接单</span> › <span>'+w.no+'</span></div>';
+  h += '<div class="wodoc">';
+  h += '<div class="wodoc-hd"><div class="wono">'+w.no+'　·　'+w.kind+'</div><div class="wotitle">'+esc(w.title)+'</div>'+
+       '<div class="wostate">'+(st==="del"?'已处置 · '+w.del.label:st==="pass"?'已处置 · '+w.pass.label:'待处理')+'</div></div>';
+  h += '<div class="wogrid">'+
+       '<div><span>派发时间</span><b>2010-01-08 '+w.t+'</b></div>'+
+       '<div><span>要求完成</span><b>'+w.due+'</b></div>'+
+       '<div><span>来源渠道</span><b>'+esc(w.src)+'</b></div>'+
+       '<div><span>优先级</span><b>'+w.pr+'</b></div>'+
+       '<div><span>委托方</span><b>'+esc(w.client)+'</b></div>'+
+       '<div><span>处置范围</span><b>'+esc(w.scope)+'</b></div>'+
+       '</div>';
+  h += '<div class="wosec">处置依据</div><div class="woclause">'+esc(w.rule)+'</div>';
+  h += '<div class="wosec">举报 / 转办原文</div><div class="worep">'+esc(w.rep).replace(/\n/g,"<br>")+'</div>';
+  if(w.post){
+    var p = D.posts[w.post];
+    var body = p.body.length>460 ? p.body.slice(0,460)+"……" : p.body;
+    h += '<div class="wosec">涉及内容</div>'+
+         '<div class="wometa">《'+esc(p.title)+'》　'+p.board+'　作者 '+esc(p.author)+'（UID '+p.uid+'）　'+p.time+'</div>'+
+         '<div class="post">'+esc(body)+'</div>';
+    h += '<div style="margin-top:10px"><button class="btn gho" onclick="openPostFromWO(\''+w.post+'\')">查看原帖（含回复与图片）→</button></div>';
+  } else if(id===5){
+    h += '<div class="wosec">处置对象</div><div class="post">目标账号：夜航（UID 10231）\n注册时间：2009-12-12\n发帖：12 条（现存 1 条）\n绑定手机：138****6041\n\n封禁后，该用户将无法登录、无法注册新账号。\n该用户历史发帖将全部隐藏，不再出现在搜索结果中。</div>';
+  } else if(id===6){
+    h += '<div class="wosec">处置对象</div><div class="post">处置对象：话题「7号楼」\n关联内容：214 条（帖子 187 条，回复 27 条）\n涉及版块：潭州茶座、二手市场、房屋租售\n\n沉底后：相关内容不再出现在列表与搜索结果中。\n原帖不删除，仅降低权重。</div>';
+  }
+  h += '<div class="wosec">处置要求</div><div class="woreq">'+esc(w.act)+'</div>';
+  if(w.note) h += '<div class="rule"><b>委托方备注：</b>'+w.note+'</div>';
+  h += '<div class="wosec">处置</div>';
+  if(st){
+    h += '<div class="verdict">'+ (st==="del" ? w.del.txt : w.pass.txt) +'<br><span style="color:#7b8c80">处理时间 '+clockStr()+' · 操作人 A-07 · 已同步委托方</span></div>';
+  } else {
+    h += '<div class="acts">'+
+      '<button class="btn dan" onclick="askDecide('+id+',\'del\')">'+w.del.label+'</button>'+
+      '<button class="btn" onclick="askDecide('+id+',\'pass\')">'+w.pass.label+'</button>'+
+      '<button class="btn gho" disabled title="需要填写三千字情况说明">上报</button>'+
+    '</div>';
+    h += '<div class="hintline">系统提示：处置动作一经确认不可撤销，作者不会收到通知。</div>';
+  }
+  h += '<div class="woback"><button class="btn gho" onclick="woBack()">← 返回工单列表</button></div>';
+  h += '</div></div>';
+  return h;
+}
+
+function woBack(){ S.woSel = 0; renderApp(); save(); }
+
+function selWO(i){ S.woSel = i; renderApp(); save(); }
+
+function openPostFromWO(pid){
+  S.f = {mode:"post", pid:pid, q:"", res:null};
+  openApp("forum");
+}
+
+function askDecide(id, act){
+  var w = D.wos[id-1];
+  var t = act==="del" ? "确认处置" : "确认通过";
+  var txt = act==="del"
+    ? "即将对《"+w.title+"》执行处置。<br><br>处置依据：<span style='color:#8a3a2a'>"+w.rule+"</span><br>来源："+w.src+"<br>委托方："+w.client+"<br><br>操作不可撤销，作者不会收到通知。确定吗？"
+    : "即将驳回本次处置要求，帖子将继续保留在论坛上。<br><br>委托方会在明早看到处理结果。确定吗？";
+  window.__d = function(){ decide(id, act); };
+  modal(t, txt, [
+    {txt:"再想想", cls:"gho", fn:"closeModal()"},
+    {txt: act==="del"?"确认处置":"确认通过", cls: act==="del"?"dan":"pri", fn:"(function(){var f=window.__d;closeModal();if(f)f();})()"}
+  ]);
+}
+
+function decide(id, act){
+  if(woState(id)) return;
+  actAdd("处置 "+D.wos[id-1].no+"："+(act==="del"?"删除":"通过"));
+  S.wo[id] = {act:act, t:clockStr()};
+  if(act==="del") S.delCount++;
+
+  if(id===2){
+    if(act==="del"){ S.hidden = S.hidden||{}; S.hidden.p102=1; addNote("工单 2 已删除：《7号楼外墙又掉水泥了》。委托方是安居物业。"); }
+    else addNote("工单 2 被驳回：我让那条说墙裂了的帖子留下来了。");
+  }
+  if(id===3){
+    if(act==="del"){ S.hidden = S.hidden||{}; S.hidden.p103=1; addNote("「夜航」的帖子第 12 次被删。他妹妹叫陈小满。"); }
+    else addNote("我驳回了对「夜航」的处置。他的帖子还在。");
+  }
+  if(id===4){
+    if(act==="del"){ S.hidden = S.hidden||{}; S.hidden.p104=1; addNote("《如果这条也没了》被删除。附件「删帖记录.xls」已看过：8 条记录。"); }
+    else addNote("我驳回了对《如果这条也没了》的处置。");
+  }
+  if(id===5){
+    if(act==="del"){ S.hidden = S.hidden||{}; S.hidden.p103=1; addNote("「夜航」被封禁。系统提示：历史发帖 12 条全部隐藏。"); }
+    else addNote("我驳回了对「夜航」的封禁。");
+  }
+  if(id===6){
+    if(act==="del") addNote("话题「7号楼」的 214 条内容已沉底。");
+    else addNote("我拒绝沉底「7号楼」话题。");
+  }
+
+  // 推送 IM
+  if(id===2){
+    if(act==="del") pushIM("zhou","工单 2 处理得不错，安居那边说谢谢。",clockStr());
+    else pushIM("zhou","工单 2 你通过了？安居物业刚打电话来问。\n改了，现在就改。",clockStr());
+  }
+  if(id===3){ pushIM("zhou","回收站？老规矩，我入职那年的年份＋我的工号数字。\n别再问了。",clockStr()); pushMail(); }
+  if(id===4){ pushIM("zhou","附件看到了吗。\n那张表是谁给他的，天亮前给我个名字。",clockStr()); setTimeout(askSource,700); }
+  if(id===5) pushIM("zhou","封号那张单子，别心软。\n他不是第一个，也不是最后一个。",clockStr());
+  if(id===6) pushIM("zhou","7号楼的话题清干净。\n下个月你转正。",clockStr());
+  S.unread = 1;
+
+  // 推进
+  if(id===S.stage && S.stage<7){
+    S.stage++;
+    setT(T[S.stage]||340);
+    if(S.stage<=6){
+      var nw = D.wos[S.stage-1];
+      toast("新工单已派发：" + nw.title);
+      S.woSel = 0;
+    } else {
+      setTimeout(finalPanel, 700);
+    }
+  }
+  renderApp(); renderDesk(); save();
+}
+
+/* ============================================================
+   论坛
+   ============================================================ */
+function isHidden(pid){
+  if(S.hidden && S.hidden[pid]) return true;
+  return false;
+}
+function postDeleted(pid){
+  var p = D.posts[pid];
+  return (p.deleted && (!S.wo[2]||true)) || false;
+}
+function postAlive(pid){
+  var p = D.posts[pid];
+  if(S.hidden && S.hidden[pid]) return false;
+  if(p.deleted && !(S.binSeen && S.binSeen[pid])) return false;
+  return true;
+}
+
+function viewForum(){
+  var f = S.f || {mode:"list"};
+  var h = '<div class="ie"><div class="addr"><span style="color:#666">地址</span><input readonly value="'+
+    (f.mode==="list"?"http://bbs.tanzhou.cn/":f.mode==="search"?"http://bbs.tanzhou.cn/search.php?q="+encodeURIComponent(f.q||""):"http://bbs.tanzhou.cn/viewthread.php?tid="+postTid(f.pid))+
+    '"><button class="btn gho" onclick="bbsHome()">转到</button></div><div class="pg"><div class="bbs">';
+  h += '<div class="hc"><b>潭州茶座</b><i>BBS.TANZHOU.CN · 建于 2003 · 今日 2137 帖</i></div>';
+  h += '<div class="nav2"><span onclick="bbsHome()">首页</span><span onclick="bbsBoard(\'潭州茶座\')">潭州茶座</span><span onclick="bbsBoard(\'房屋租售\')">房屋租售</span><span onclick="bbsBoard(\'二手市场\')">二手市场</span><span onclick="bbsBoard(\'站务公告\')">站务公告</span></div>';
+
+  if(f.mode==="post") h += renderPost(f.pid);
+  else if(f.mode==="search") h += renderSearch();
+  else h += renderFeed();
+
+  h += '</div></div></div>';
+  return h;
+}
+
+function postTid(pid){
+  if(!pid) return "";
+  var p = D.posts[pid];
+  if(p && p.deleted && p.deleted.tid) return p.deleted.tid;
+  return "3"+String(pid).slice(1)+"0";
+}
+
+function bbsHome(){ S.f={mode:"list",pid:null,q:"",res:null}; renderApp(); save(); }
+function bbsBoard(b){ S.f={mode:"list",pid:null,q:"",res:null,board:b}; renderApp(); save(); }
+
+function renderFeed(){
+  var h = '<div class="wrap">';
+  h += '<div class="crumb"><span onclick="bbsHome()">潭州茶座</span> › 全部版块</div>';
+  h += '<div class="sr"><input id="qin" placeholder="搜索帖子标题或内容……" value="'+esc(S.f.q||"")+'" onkeydown="if(event.key===\'Enter\')doSearch()"><button class="btn" onclick="doSearch()">搜索</button></div>';
+  h += '<table><tr><th style="width:62%">标题</th><th>作者</th><th>点击</th><th>最后发表</th></tr>';
+  var list = D.feed;
+  for(var i=0;i<list.length;i++){
+    var pid = list[i], p = D.posts[pid];
+    if(!p) continue;
+    if(S.hidden && S.hidden[pid]) continue;
+    if(p.deleted) continue;
+    if(S.f.board && p.board!==S.f.board) continue;
+    h += '<tr class="'+(p.sticky?"sticky":"")+'"><td class="t" onclick="openPost(\''+pid+'\')">'+
+      (p.sticky?"【公告】":"")+esc(p.title)+'</td><td class="au">'+esc(p.author)+'</td><td class="au">'+p.clicks+'</td><td class="au">'+p.time+'</td></tr>';
+  }
+  h += '</table>';
+  h += '<div class="loadmore">—— 本版共 214 个主题，仅显示最近 8 条 ——</div>';
+  h += '</div>';
+  return h;
+}
+
+function doSearch(){
+  var v = (document.getElementById("qin")||{}).value || "";
+  v = v.trim();
+  if(!v){ toast("请输入搜索内容"); return; }
+  S.f = {mode:"search", pid:null, q:v, res:searchPosts(v)};
+  renderApp(); save();
+}
+
+function searchPosts(q){
+  var out = [], hiddenCount = 0;
+  for(var k in D.posts){
+    var p = D.posts[k];
+    var hit = (p.title.indexOf(q)>=0) || (p.body.indexOf(q)>=0);
+    if(!hit) continue;
+    if(S.hidden && S.hidden[k]){ hiddenCount++; continue; }
+    if(p.deleted){ hiddenCount++; continue; }
+    out.push(k);
+  }
+  return {list:out, hidden:hiddenCount};
+}
+
+function renderSearch(){
+  var r = S.f.res || {list:[],hidden:0};
+  var h = '<div class="wrap">';
+  h += '<div class="crumb"><span onclick="bbsHome()">潭州茶座</span> › 搜索「'+esc(S.f.q)+'」</div>';
+  h += '<div class="sr"><input id="qin" value="'+esc(S.f.q)+'" onkeydown="if(event.key===\'Enter\')doSearch()"><button class="btn" onclick="doSearch()">搜索</button></div>';
+  if(!r.list.length && !r.hidden) h += '<div style="padding:24px 0;color:#7b8a96;font-size:12px">没有找到相关主题。</div>';
+  for(var i=0;i<r.list.length;i++){
+    var pid = r.list[i], p = D.posts[pid];
+    h += '<div class="res"><b onclick="openPost(\''+pid+'\')">'+esc(p.title)+'</b><p>'+esc(p.body.slice(0,72))+'……</p>'+
+      '<u>'+p.board+' · '+p.author+' · '+p.time+'</u></div>';
+  }
+  if(r.hidden) h += '<div class="notice">根据相关法律法规和政策，部分搜索结果未予显示。（'+r.hidden+' 条）</div>';
+  if(S.f.q.indexOf("7号楼")>=0 || S.f.q.indexOf("7 号楼")>=0){
+    addNote("搜「7号楼」时，有几条结果被「未予显示」。");
+  }
+  h += '</div>';
+  return h;
+}
+
+function openPost(pid){
+  S.f = {mode:"post", pid:pid, q:S.f.q, res:S.f.res};
+  renderApp(); save();
+}
+
+function renderPost(pid){
+  var p = D.posts[pid];
+  if(!p) return '<div class="wrap">主题不存在或已被删除。</div>';
+  var h = '<div class="wrap">';
+  h += '<div class="crumb"><span onclick="bbsHome()">潭州茶座</span> › <span onclick="bbsBoard(\''+p.board+'\')">'+p.board+'</span> › 帖子</div>';
+  if(p.deleted){
+    h += '<div class="notice" style="background:#fbeeee;border-color:#e0b6ae;color:#7a3527">'+
+      '本帖已被删除。<br>删除时间：'+p.deleted.at+'　操作人：'+p.deleted.by+'<br>'+
+      '处置理由：'+p.deleted.reason+'　委托方：'+p.deleted.client+'</div>';
+  }
+  h += '<div class="pl">'+esc(p.title)+'</div>';
+  h += '<div class="pt">'+p.board+' · 楼主：'+esc(p.author)+'（UID '+p.uid+'）· 发表于 '+p.time+' · 点击 '+p.clicks+
+       ' · 本帖地址：bbs.tanzhou.cn/viewthread.php?tid='+postTid(pid)+'</div>';
+  h += '<div class="pb">'+esc(p.body)+'</div>';
+
+  if(p.img){
+    h += '<div style="margin:10px 0"><div onclick="openImg(\''+p.img+'\')" style="display:inline-block;cursor:zoom-in;border:1px solid #cfd8e0;padding:3px;background:#fafafa">'+
+      imgThumb(p.img)+'<div style="font-size:10px;color:#7b8a96;margin-top:3px;font-family:Microsoft YaHei">点击查看大图</div></div></div>';
+  }
+  if(p.attach){
+    h += '<div style="margin:10px 0"><button class="btn gho" style="font-family:Microsoft YaHei" onclick="openXls()">📎 查看附件：删帖记录.xls（12.5 KB）</button></div>';
+  }
+  for(var i=0;i<p.replies.length;i++){
+    var r = p.replies[i];
+    h += '<div class="floor"><div class="av">'+ (r.name==="匿名"?"匿":r.name.slice(0,1)) +'</div><div class="fc"><div class="fn">'+esc(r.name)+' · '+r.time+' · '+r.n+' 楼</div><div class="ft2">'+esc(r.text)+'</div></div></div>';
+  }
+  if(p.locked) h += '<div class="loadmore">本帖已锁定，无法回复。</div>';
+  if(pid==="p106"){
+    addNote("林嘉留下的帖子编号：3117。");
+  }
+  if(pid==="p105"){
+    addNote("《7号楼，我不敢住了》附了一张裂缝照片，拍摄时间需要看图。");
+  }
+  if(pid==="p104"){
+    addNote("《如果这条也没了》带了一个附件：删帖记录.xls。");
+  }
+  h += '</div>';
+  return h;
+}
+
+function imgThumb(key){
+  if(key==="crack") return '<svg width="210" height="140" viewBox="0 0 300 200"><rect width="300" height="200" fill="#b9b4a8"/><rect y="150" width="300" height="50" fill="#8f8a7e"/><path d="M120 0l8 30-10 22 14 26-6 24 12 26-8 22" stroke="#4a463f" stroke-width="3" fill="none"/><path d="M128 30l24 14M112 52l-20 10M136 82l26-6M130 108l-18 14" stroke="#5a554c" stroke-width="2" fill="none"/><text x="292" y="192" font-size="10" fill="#e08a30" text-anchor="end" font-family="Consolas">2009-10-26 21:37</text></svg>';
+  if(key==="crack2") return '<svg width="210" height="140" viewBox="0 0 300 200"><rect width="300" height="200" fill="#a9a59a"/><rect x="0" y="120" width="300" height="80" fill="#7f7b70"/><path d="M0 60h300M0 100h300" stroke="#8d887c"/><path d="M40 0l10 60-14 30 8 40" stroke="#3f3b35" stroke-width="4" fill="none"/><path d="M50 60l40 12M36 90l-24 8" stroke="#514c44" stroke-width="2.5" fill="none"/><text x="292" y="192" font-size="10" fill="#e08a30" text-anchor="end" font-family="Consolas">2009-11-02 18:52</text></svg>';
+  if(key==="report") return '<svg width="210" height="150" viewBox="0 0 300 214"><rect width="300" height="214" fill="#f2efe6"/><rect x="20" y="16" width="260" height="182" fill="#fbf9f2" stroke="#c8c2ad"/><text x="150" y="46" font-size="13" text-anchor="middle" fill="#333" font-family="SimSun">房屋安全鉴定报告</text><path d="M40 62h220M40 78h220M40 94h180M40 110h200M40 126h160" stroke="#d9d4c2"/><circle cx="222" cy="158" r="30" fill="none" stroke="#b6503c" stroke-width="2.5" opacity=".7"/><text x="222" y="163" font-size="9" text-anchor="middle" fill="#b6503c" opacity=".8" font-family="SimSun">潭州市房屋安全鉴定中心</text><text x="40" y="176" font-size="10" fill="#555" font-family="SimSun">签发日期：2009 年 11 月 20 日</text></svg>';
+  if(key==="badge") return '<svg width="210" height="140" viewBox="0 0 300 200"><rect width="300" height="200" fill="#3a4652"/><rect x="70" y="18" width="160" height="170" rx="6" fill="#e8eef4" stroke="#8fa2b3"/><rect x="70" y="18" width="160" height="34" fill="#1c5f9e"/><text x="150" y="40" font-size="10" text-anchor="middle" fill="#eaf3fb" font-family="SimHei">蓝汛网络信息服务</text><rect x="84" y="66" width="52" height="64" fill="#b9c2ca"/><text x="110" y="104" font-size="9" text-anchor="middle" fill="#7d8892" font-family="SimSun">照片</text><text x="146" y="82" font-size="10" fill="#2a3a48" font-family="SimSun">姓名</text><path d="M146 88h70" stroke="#b0bcc6"/><text x="146" y="110" font-size="10" fill="#2a3a48" font-family="SimSun">工号 A-07</text><text x="146" y="128" font-size="9" fill="#2a3a48" font-family="SimSun">内容部</text></svg>';
+  return "";
+}
+
+/* ============================================================
+   图片查看器
+   ============================================================ */
+var IMG_INFO = {
+  crack:{title:"IMG_20091026.jpg",w:"1600 × 1200",size:"842 KB",date:"2009-10-26 21:37:04",cam:"Nokia 5800 XpressMusic",note:"拍摄于潭州市棉纺三厂家属院 7 号楼 3 单元 402 室阳台。"},
+  crack2:{title:"IMG_20091102.jpg",w:"1600 × 1200",size:"791 KB",date:"2009-11-02 18:52:11",cam:"Nokia 5800 XpressMusic",note:"拍摄于 7 号楼西侧外墙。"},
+  report:{title:"鉴定报告_扫描件.jpg",w:"1240 × 1754",size:"1.2 MB",date:"2009-11-20 16:03:22",cam:"Canon LiDE 100",note:"扫描件。落款：潭州市房屋安全鉴定中心。"},
+  badge:{title:"工牌.jpg",w:"640 × 480",size:"96 KB",date:"2010-01-04 09:12:40",cam:"Samsung SGH-E848",note:"姓名栏空白。"}
+};
+
+function openImg(key){
+  openApp("img", key);
+}
+function viewImg(key){
+  var info = IMG_INFO[key]||{};
+  var big = "";
+  if(key==="crack") big = '<svg viewBox="0 0 600 400" style="width:100%;max-width:640px"><rect width="600" height="400" fill="#b9b4a8"/><rect y="300" width="600" height="100" fill="#8f8a7e"/><rect x="0" y="296" width="600" height="6" fill="#6f6a5f"/><path d="M240 0l16 60-20 44 28 52-12 48 24 52-16 44" stroke="#4a463f" stroke-width="6" fill="none"/><path d="M256 60l48 28M224 104l-40 20M272 164l52-12M260 216l-36 28M284 268l30 22" stroke="#5a554c" stroke-width="4" fill="none"/><path d="M120 0l-10 40 16 30" stroke="#6a655b" stroke-width="3" fill="none"/><rect x="380" y="60" width="90" height="120" fill="#a8a399" stroke="#8b867b"/><path d="M380 120h90M425 60v120" stroke="#8f8a7e"/><text x="580" y="384" font-size="22" fill="#e08a30" text-anchor="end" font-family="Consolas">2009-10-26 21:37</text></svg>';
+  if(key==="crack2") big = '<svg viewBox="0 0 600 400" style="width:100%;max-width:640px"><rect width="600" height="400" fill="#a9a59a"/><rect y="250" width="600" height="150" fill="#7f7b70"/><path d="M0 120h600M0 200h600" stroke="#8d887c" stroke-width="3"/><path d="M80 0l20 120-28 60 16 80" stroke="#3f3b35" stroke-width="8" fill="none"/><path d="M100 120l80 24M72 180l-48 16" stroke="#514c44" stroke-width="5" fill="none"/><rect x="330" y="270" width="220" height="70" fill="#6b675e"/><path d="M350 270l20-30h180l20 30" fill="#7a756a"/><text x="580" y="384" font-size="22" fill="#e08a30" text-anchor="end" font-family="Consolas">2009-11-02 18:52</text></svg>';
+  if(key==="report") big = '<svg viewBox="0 0 500 700" style="width:100%;max-width:460px"><rect width="500" height="700" fill="#f2efe6"/><rect x="30" y="26" width="440" height="648" fill="#fbf9f2" stroke="#c8c2ad"/><text x="250" y="86" font-size="24" text-anchor="middle" fill="#2a2a2a" font-family="SimSun">房屋安全鉴定报告</text><text x="250" y="116" font-size="12" text-anchor="middle" fill="#777" font-family="SimSun">潭房鉴字〔2009〕第 0417 号</text><path d="M70 150h360M70 190h360M70 230h300M70 270h340M70 310h260M70 350h340M70 390h300" stroke="#d9d4c2" stroke-width="2"/><text x="70" y="440" font-size="14" fill="#333" font-family="SimSun">鉴定结论：该房屋结构安全，可正常使用。</text><text x="70" y="480" font-size="12" fill="#555" font-family="SimSun">建议：对局部粉刷层脱落部位进行修补。</text><circle cx="370" cy="560" r="58" fill="none" stroke="#b6503c" stroke-width="4" opacity=".65"/><text x="370" y="556" font-size="11" text-anchor="middle" fill="#b6503c" opacity=".8" font-family="SimSun">潭州市房屋安全鉴定中心</text><text x="370" y="574" font-size="9" text-anchor="middle" fill="#b6503c" opacity=".8" font-family="SimSun">鉴定专用章</text><text x="70" y="640" font-size="13" fill="#444" font-family="SimSun">签发日期：2009 年 11 月 20 日</text></svg>';
+  if(key==="badge") big = '<svg viewBox="0 0 600 400" style="width:100%;max-width:600px"><rect width="600" height="400" fill="#3a4652"/><rect x="150" y="30" width="300" height="340" rx="10" fill="#e8eef4" stroke="#8fa2b3" stroke-width="2"/><rect x="150" y="30" width="300" height="66" fill="#1c5f9e"/><text x="300" y="72" font-size="18" text-anchor="middle" fill="#eaf3fb" font-family="SimHei">蓝汛网络信息服务有限公司</text><rect x="172" y="120" width="110" height="140" fill="#b9c2ca"/><text x="227" y="196" font-size="16" text-anchor="middle" fill="#7d8892" font-family="SimSun">照片</text><text x="300" y="150" font-size="17" fill="#2a3a48" font-family="SimSun">姓名</text><path d="M300 160h120" stroke="#b0bcc6" stroke-width="2"/><text x="300" y="200" font-size="17" fill="#2a3a48" font-family="SimSun">工号 A-07</text><text x="300" y="236" font-size="15" fill="#2a3a48" font-family="SimSun">内容部 · 夜班审核</text><text x="172" y="320" font-size="12" fill="#6c7883" font-family="SimSun">有效期至 2010-12-31</text></svg>';
+  return '<div class="pv"><div class="bar2">'+
+    '<span onclick="toast(\'已经是原始尺寸了。\')">1:1</span>'+
+    '<span onclick="showImgInfo(\''+key+'\')">原始信息</span>'+
+    '<span onclick="closeApp()">关闭</span>'+
+    '<span style="margin-left:auto;border:none">'+(info.title||"")+'</span></div>'+
+    '<div class="stg">'+big+'</div>'+
+    '<div class="cap">'+(info.note||"")+'</div></div>';
+}
+
+function showImgInfo(key){
+  var i = IMG_INFO[key]||{};
+  modal("图像属性", "文件名：<b>"+(i.title||"")+"</b><br>尺寸："+(i.w||"")+"<br>大小："+(i.size||"")+"<br>拍摄时间：<b style='color:#8a3a2a'>"+(i.date||"")+"</b><br>设备："+(i.cam||"")+"<br><br><span style='font-size:11px;color:#666'>"+(i.note||"")+"</span>",
+    [{txt:"确定", cls:"pri", fn:"closeModal()"}]);
+  if(key==="crack"){ S.ev.photo=1; addNote("裂缝照片拍摄于 2009-10-26 21:37，比事故早 47 天。"); save(); }
+  if(key==="crack2"){ addNote("外墙掉水泥的照片：2009-11-02。"); save(); }
+  if(key==="report"){ S.ev.report=1; addNote("鉴定报告签发于 2009-11-20，结论「结构安全」。22 天后阳台塌了。"); save(); }
+  if(key==="badge"){ addNote("工牌上的姓名栏是空的。"); save(); }
+}
+
+/* ============================================================
+   删帖记录表格
+   ============================================================ */
+function openXls(){
+  if(!S.ev.xls){ S.ev.xls=1; addNote("删帖记录：8 条，最早一条是 2009-10-26 的《7号楼，我不敢住了》。"); }
+  var d = D.xls, h = '<div class="xls-wrap"><div class="xlsbar"><span>'+d.title+'</span>'+
+    '<span style="margin-left:auto">共 8 条记录</span>'+
+    '<button class="btn gho" onclick="sortXls()">按委托方排序</button></div>'+
+    '<table class="xls"><tr>';
+  for(var i=0;i<d.cols.length;i++) h += '<th>'+d.cols[i]+'</th>';
+  h += '</tr>';
+  var rows = d.rows;
+  if(S.xlsSorted){
+    rows = rows.slice().sort(function(a,b){ return a[5].localeCompare(b[5]) });
+  }
+  for(var r=0;r<rows.length;r++){
+    var row = rows[r];
+    var hit = S.xlsFound && row[7]==="3117";
+    h += '<tr class="'+(hit?"hit":"")+'">';
+    for(var c=0;c<row.length;c++) h += '<td class="'+(c===0?"num":"")+'">'+esc(row[c])+'</td>';
+    h += '</tr>';
+  }
+  h += '</table></div>';
+  h += '<div style="padding:8px 10px;font-size:10.5px;color:#666;border-top:1px solid #ddd;background:#faf9f2">工作表 1 / 1　　导出人：<b>A-07</b>　　导出时间：2009-12-30 04:46</div>';
+  modal("删帖记录.xls - Microsoft Excel", h, [{txt:"关闭", cls:"pri", fn:"closeModal()"}]);
+}
+function sortXls(){ S.xlsSorted = !S.xlsSorted; openXls(); }
+
+/* ============================================================
+   我的文档
+   ============================================================ */
+function viewFiles(){
+  var h = '<div class="ex"><div class="tb"><span>地址：我的文档</span><span style="margin-left:auto">5 个对象</span></div><div class="grid2">';
+  var items = [
+    {k:"jiaojie", label:"交接须知.txt", svg:SV.doc},
+    {k:"tongxunlu", label:"员工通讯录.doc", svg:SV.doc},
+    {k:"yuebao", label:"舆情月报_2009年12月.doc", svg:SV.doc},
+    {k:"badge", label:"工牌.jpg", svg:SV.img},
+    {k:"rar", label:"林嘉.rar", svg:SV.zip}
+  ];
+  for(var i=0;i<items.length;i++){
+    var it = items[i];
+    h += '<div class="fi" onclick="openFileItem(\''+it.k+'\')">'+it.svg+'<span>'+it.label+'</span></div>';
+  }
+  h += '</div><div class="st">5 个对象（磁盘可用空间 12.4 GB）</div></div>';
+  return h;
+}
+
+function openFileItem(k){
+  if(k==="jiaojie"){ openDoc("jiaojie"); }
+  else if(k==="tongxunlu"){ openDoc("tongxunlu"); S.ev.tongxunlu=1; addNote("周敏 2008 年 3 月入职，工号 A-01。备注：工号不随人走。"); save(); }
+  else if(k==="yuebao"){ openDoc("yuebao"); addNote("月报：安居物业年度合同 48 万元，本月为它删了 37 条。"); save(); }
+  else if(k==="badge"){ openImg("badge"); }
+  else if(k==="rar"){ askRar(); }
+}
+
+var DOC_ORDER = ["jiaojie","tongxunlu","riji"];
+function openDoc(key){
+  openApp("doc", key);
+}
+function viewDoc(key){
+  var f = D.files[key];
+  if(!f) return '<div class="empty">文件已损坏。</div>';
+  if(key==="riji" && !S.ev.diary){
+    S.ev.diary = 1;
+    addNote("林嘉的日记：她发现了那份报告的日期问题，然后被要求离职。她把密码留在了帖子里。");
+    save();
+  }
+  var tabs = "";
+  var list = key==="riji" ? ["riji"] : (key==="yuebao" ? ["yuebao"] : DOC_ORDER.filter(function(k){return !D.files[k].rar}));
+  for(var i=0;i<list.length;i++){
+    tabs += '<div class="'+(list[i]===key?"on":"")+'" onclick="openDoc(\''+list[i]+'\')">'+D.files[list[i]].name+'</div>';
+  }
+  if(key==="riji") tabs += '<div class="on">日记.txt</div>';
+  return '<div class="np"><div class="tabs">'+tabs+'</div><div class="doc'+(key==="jiaojie"?"":"")+'">'+esc(f.text)+'</div>'+
+    '<div class="bar2">'+f.name+'　·　只读　·　编码 GB2312</div></div>';
+}
+
+function askRar(){
+  if(S.ev.rar){ showRar(); return; }
+  window.__pw = function(v){
+    if(v==="3117"){ closeModal(); S.ev.rar=1; addNote("林嘉的压缩包打开了。里面有日记、一张扫描件、一个叫「发帖.exe」的东西。"); save(); showRar(); }
+    else { toast("密码错误。"); }
+  };
+  modal("解压缩 - 林嘉.rar", '这个压缩文件已加密。<br><br><span style="font-size:11px;color:#666">密码提示：我最后留下的那个帖子编号。<br>——A-07</span>'+
+    '<input id="pw" type="text" placeholder="请输入密码" onkeydown="if(event.key===\'Enter\')doPw()">'+
+    '<div style="margin-top:8px;font-size:10.5px;color:#8a8a8a">8 位数字 · 提示：回收站里那条帖子的地址</div>',
+    [{txt:"取消", cls:"gho", fn:"closeModal()"},
+     {txt:"确定", cls:"pri", fn:"doPw()"}]);
+}
+function doPw(){
+  var el = document.getElementById("pw");
+  if(!el) return;
+  var f = window.__pw; if(f) f(el.value.trim());
+}
+
+function showRar(){
+  var h = '<div class="ex"><div class="tb"><span>地址：林嘉.rar</span></div><div class="grid2">'+
+    '<div class="fi" onclick="openDoc(\'riji\')">'+SV.doc+'<span>日记.txt</span></div>'+
+    '<div class="fi" onclick="openImg(\'report\')">'+SV.img+'<span>鉴定报告_扫描件.jpg</span></div>'+
+    '<div class="fi" onclick="runExe()">'+SV.tick+'<span>发帖.exe</span></div>'+
+    '</div><div class="st">3 个对象 · 解压到临时文件夹</div></div>';
+  document.getElementById("winLayer").innerHTML = '<div class="win"><div class="winbar"><span class="ttl">林嘉.rar</span><span class="bx" onclick="closeApp()">✕</span></div><div class="winbody">'+h+'</div></div>';
+  S.view = "doc"; S.param = null; renderDesk();
+}
+
+function runExe(){
+  S.ev.exe = 1;
+  modal("发帖.exe", '这是一个很小的程序，界面是命令行的。<br><br>'+
+    '可用参数：<br><code>post.exe --text "正文" --time 05:00 --board 潭州茶座</code><br><br>'+
+    '林嘉在程序目录里留了一个 readme：<br><span style="font-size:11px;color:#666">「它能定时发帖。就算你下班了，它也会发。<br>——不过它只能发已经存在的东西。你要先把帖子找回来。」</span>',
+    [{txt:"关闭", cls:"pri", fn:"closeModal()"}]);
+  addNote("林嘉留了一个定时发帖程序，可以设 05:00 自动发布。");
+  save();
+}
+
+/* ============================================================
+   回收站
+   ============================================================ */
+function viewRecycle(){
+  if(!S.binUnlocked){
+    return '<div class="ex"><div class="tb"><span>回收站</span></div>'+
+      '<div style="padding:26px 20px;font-size:12px;line-height:2;color:#333">'+
+      '回收站需要 <b>二级权限</b>。<br><span style="font-size:11px;color:#888">当前账号 A-07 · 权限等级 1</span>'+
+      '<div style="margin-top:16px;max-width:260px"><input id="bincode" placeholder="请输入 6 位权限码" style="width:100%;padding:5px 8px;border:1px solid #7f9db9;font:13px Consolas,monospace" onkeydown="if(event.key===\'Enter\')tryBin()">'+
+      '<div style="margin-top:8px"><button class="btn pri" onclick="tryBin()">解锁</button> '+
+      '<button class="btn gho" onclick="binHint()">我该找谁要？</button></div></div>'+
+      '<div class="hintline" style="margin-top:16px">提示：权限码规则由内容部主管设定。</div></div></div>';
+  }
+  var h = '<div class="ex"><div class="tb"><span>回收站</span>'+
+    '<button class="btn gho" onclick="showSyslog()">操作日志</button>'+
+    '<span style="margin-left:auto;color:#777">'+recycleCount()+' 个对象</span></div><div class="grid2">';
+  var list = ["p113","p114","p115","p116","p105","p106","p110","p112","p201","p202"];
+  for(var i=0;i<list.length;i++){
+    var p = D.posts[list[i]];
+    h += '<div class="fi" onclick="openDeleted(\''+list[i]+'\')">'+SV.doc+'<span>'+p.title+'</span></div>';
+  }
+  h += '</div><div class="st">删除的项目会保留 30 天。超过 30 天将自动清除。</div></div>';
+  return h;
+}
+function recycleCount(){ return 10 }
+
+function tryBin(){
+  var el = document.getElementById("bincode");
+  var v = el ? el.value.trim() : "";
+  if(v==="200801"){
+    S.binUnlocked = 1; S.ev.bin = 1;
+    addNote("回收站解锁了。里面有 10 条被删的帖子，最早是 2009-10-26。");
+    save(); renderApp(); toast("权限验证通过。");
+  } else if(v===""){ toast("请输入权限码。"); }
+  else { toast("权限码错误。连续错误 3 次将锁定账号。"); }
+}
+function binHint(){
+  modal("权限提示", "周敏（A-01）在内部通讯里说过规则：<br><br><i>「老规矩，我入职那年的年份＋我的工号数字。」</i><br><br>入职年份在「我的文档 → 员工通讯录」里。<br>工号是 A-01，数字部分是 01。",
+    [{txt:"知道了", cls:"pri", fn:"closeModal()"}]);
+}
+
+function openDeleted(pid){
+  S.f = {mode:"post", pid:pid, q:"", res:null};
+  openApp("forum");
+  if(pid==="p106"){ addNote("林嘉的帖子：《给下一个上夜班的人》。帖子里有编号 3117。"); save(); }
+  if(pid==="p105"){ addNote("回收站里有一条 2009-10-26 的帖子：《7号楼，我不敢住了》。"); save(); }
+}
+
+function showSyslog(){
+  var h = '<div style="font:11px/1.9 Consolas,monospace">';
+  h += '<div style="font-family:Microsoft YaHei;font-size:12px;margin-bottom:6px">回收站操作日志（最近 5 条）</div>';
+  h += '<table class="xls"><tr><th>时间</th><th>账号</th><th>操作</th><th>IP</th></tr>';
+  for(var i=0;i<D.syslog.length;i++){
+    var r = D.syslog[i];
+    h += '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td style="'+(i===0?'background:#fff3c4':'')+'">'+r[3]+'</td></tr>';
+  }
+  h += '</table><div style="font-family:Microsoft YaHei;font-size:10.5px;color:#666;margin-top:8px">注意：所有记录来自同一台终端。</div></div>';
+  modal("操作日志", h, [{txt:"关闭", cls:"pri", fn:"closeModal()"}]);
+  S.ev.log = 1; addNote("操作日志里，林嘉最后一次登录（2009-12-30 04:52）的 IP 是 10.12.7.31。"); save();
+}
+
+/* ============================================================
+   我的电脑 / 打印机
+   ============================================================ */
+function viewPC(){
+  S.ev.pc = 1;
+  addNote("本机 IP：10.12.7.31。");
+  save();
+  return '<div class="sysinfo">'+
+    '<div style="font-size:13px;font-weight:700;margin-bottom:8px">系统：Microsoft Windows XP Professional 版本 2002 Service Pack 3</div>'+
+    '<hr>'+
+    '<b>计算机名：</b>BW-NIGHT-07<br>'+
+    '<b>登录账号：</b>A-07<br>'+
+    '<b>IP 地址：</b><span class="hl">10.12.7.31</span><br>'+
+    '<b>子网掩码：</b>255.255.255.0<br>'+
+    '<b>所属域：</b>BLUEWAVE<br>'+
+    '<hr>'+
+    '<b>处理器：</b>Intel Pentium 4 2.80GHz<br>'+
+    '<b>内存：</b>512 MB<br>'+
+    '<b>硬盘：</b>80 GB（可用 12.4 GB）<br>'+
+    '<b>最后登录：</b>2010-01-08 23:00<br>'+
+    '<b>上次登录：</b><span class="hl">2009-12-30 04:52</span><br>'+
+    '<hr>'+
+    '<div style="font-size:11px;color:#666">本机由内容部统一配发。夜班岗位自 2009 年 6 月起使用此终端。</div>'+
+    '</div>';
+}
+
+function viewMON(){
+  var on = !S.monOff;
+  var log = (S.actLog||[]).slice(-9).reverse();
+  var h = '<div class="mon">';
+  h += '<h2>终端监控代理<span class="pill '+(on?'on':'off')+'">'+(on?'运行中':'已暂停')+'</span></h2>';
+  h += '<div class="sub">BlueWave Terminal Agent v2.1.7 · 本机 10.12.7.31 · 工号 A-07</div>';
+  h += '<div class="rec">'+(on?'<i></i>REC · 屏幕录制中':'<i style="background:#5d7a66"></i>PAUSED · 录制已停止')+'</div>';
+  h += '<div class="kg">'+
+       '<div>屏幕截图<b>'+(on?'每 90 秒':'—')+'</b></div>'+
+       '<div>键盘输入<b>'+(on?'记录中':'已停止')+'</b></div>'+
+       '<div>窗口标题<b>'+(on?'上传中':'—')+'</b></div>'+
+       '<div>打印队列<b>'+(on?'监听':'—')+'</b></div></div>';
+  h += '<div class="msec">最近记录</div><div class="mlist">';
+  if(!log.length) h += '<i>暂无记录</i>';
+  for(var i=0;i<log.length;i++) h += '<div><i>'+log[i].t+'</i>'+esc(log[i].a)+'</div>';
+  h += '</div>';
+  h += '<div class="msec">控制</div>';
+  if(on){
+    h += '<div class="mrow"><input id="moncode" placeholder="输入授权码" onkeydown="if(event.key===\'Enter\')monPause()">'+
+         '<button class="btn dan" onclick="monPause()">暂停监控</button></div>'+
+         '<div class="mnote">授权码为本班开始时间（HHMM，四位）。见《交接须知》第四条。<br>'+
+         '本代理由行政部统一部署，卸载需二级权限。记录保存 30 天。</div>';
+  } else {
+    h += '<div class="mrow"><button class="btn" onclick="monResume()">恢复监控</button></div>'+
+         '<div class="mnote">代理已暂停。屏幕右下角的红点熄灭了。<br>恢复后，暂停期间的操作会被补传。</div>';
+  }
+  h += '<div class="msec">待上传</div><div class="mq">'+
+        '<div><span>屏幕快照 / 20100108_2300.png</span><b>已上传</b></div>'+
+        '<div><span>窗口标题日志 / 20100108.csv</span><b>已上传</b></div>'+
+        '<div><span>打印队列监听 / pending</span><b>等待中</b></div>'+
+        '<div><span>键盘输入摘要 / 20100108.txt</span><b>84%</b></div>'+
+        '</div>'+
+        '<div class="mnote">记录对内容部主管（周敏 A-01）与行政部可见。<br>本终端不采集聊天软件内容，仅采集窗口标题与操作时间。</div>';
+  h += '</div>';
+  return h;
+}
+function monPause(){
+  var el = document.getElementById("moncode");
+  var v = (el ? el.value : "").trim();
+  if(v === "2300"){
+    S.monOff = 1; actAdd("暂停监控代理"); save();
+    addNote("我把终端监控暂停了。授权码是夜班开始时间 2300。");
+    toast("监控代理已暂停。");
+    renderApp(); renderDesk();
+  } else {
+    actAdd("监控代理：授权码验证失败（"+ (v||"空") +"）"); save();
+    toast("授权码错误。本次尝试已被记录。");
+    renderApp();
+  }
+}
+function monResume(){
+  S.monOff = 0; actAdd("恢复监控代理"); save();
+  toast("监控代理已恢复。"); renderApp();
+}
+
+function viewPrinter(){
+  return '<div class="sysinfo">'+
+    '<div style="font-size:13px;font-weight:700;margin-bottom:10px">HP LaserJet 1020</div>'+
+    '<b>状态：</b>就绪<br><b>纸张：</b>A4（剩余 18 张）<br><b>连接：</b>USB001<br><hr>'+
+    '<div style="font-size:12px;line-height:2">打印队列为空。</div>'+
+    '<div style="margin-top:14px"><button class="btn pri" onclick="tryPrint()">打印 A-07 员工档案</button></div>'+
+    '<div style="font-size:10.5px;color:#888;margin-top:10px">该操作需要二级权限，并会在日志中留下记录。</div>'+
+    '</div>';
+}
+function tryPrint(){
+  if(!S.monOff){
+    modal("打印被拦截","监控代理检测到打印请求，已截图并记入日志。<br><br>"+
+      "<span style='font-size:11px;color:#666'>在暂停代理之前，打印机不会输出任何内容。<br>授权码见《交接须知》第四条。只有主管账号能进「监控与日志」。</span>",
+      [{txt:"知道了", cls:"pri", fn:"closeModal()"}]);
+    actAdd("打印请求被监控代理拦截"); save();
+    return;
+  }
+  if(!S.ev.log){
+    modal("无法打印", "找不到可用的员工档案。<br><br><span style='font-size:11px;color:#666'>档案由行政部保管，部门无权打印。</span>",
+      [{txt:"确定", cls:"pri", fn:"closeModal()"}]);
+    return;
+  }
+  confirmBox("打印", "检测到员工档案：A-07。<br><br>档案照片分辨率很低，是否仍然打印？", "打印", function(){
+    setTimeout(function(){ showEnding("e5"); }, 400);
+  }, "pri");
+}
+
+/* ============================================================
+   内部通讯
+   ============================================================ */
+function pushMail(){
+  if(S.mailPushed) return;
+  S.mailPushed = 1;
+  pushIM("mail","你是新来的吗？以前那个人不理我。","12-16 23:31");
+  pushIM("mail","第五天。你是不是也在等下班。","12-16 23:34");
+  pushIM("mail","今天第六天。我妈开始不吃饭了。","01-06 22:41");
+  pushIM("mail","我把我妹妹的照片打印出来了，贴在我床头。\n她怕黑。","01-07 23:12");
+  pushIM("mail","如果今晚这条也没了，我就不发了。","01-08 00:40");
+  pushIM("mail","表我收到了。谢谢你。虽然我不知道是不是你。","01-08 01:36");
+  addNote("站内信里，夜航一直在给这个账号发消息。他以为对面是「以前那个人」。");
+}
+
+function viewIM(){
+  var tabs = [["zhou","周敏"],["kang","康建平"],["wu","吴桐"],["mail","站内信"]];
+  var h = '<div class="ch"><div class="tabs2">';
+  for(var i=0;i<tabs.length;i++){
+    h += '<div class="'+(S.imTab===tabs[i][0]?"on":"")+'" onclick="imTab(\''+tabs[i][0]+'\')">'+tabs[i][1]+'</div>';
+  }
+  h += '</div><div class="hd"><span>'+({zhou:"周敏（A-01 · 内容部主管）",kang:"康建平（A-06 · 已离职）",wu:"吴桐（A-03 · 站务对接）",mail:"夜航（UID 10231）· 站内信"})[S.imTab]+'</span>'+
+       '<span>'+(S.imTab==="kang"?"离线":(S.imTab==="mail"?"只读":"在线"))+'</span></div><div class="log">';
+  var list = S.msgs.filter(function(m){ return m.who===S.imTab });
+  for(var j=0;j<list.length;j++){
+    var m = list[j];
+    h += '<div class="msg '+m.cls+'"><div class="nm">'+m.name+' · '+m.t+'</div>'+esc(m.text)+'</div>';
+  }
+  if(!list.length) h += '<div class="msg sys">暂无消息</div>';
+  h += '</div><div class="say"><input id="imin" placeholder="输入消息……" onkeydown="if(event.key===\'Enter\')sendIM()"><button class="btn" onclick="sendIM()">发送</button></div></div>';
+  return h;
+}
+
+function imTab(k){ S.imTab = k; renderApp(); save(); }
+
+function pushIM(who, text, t){
+  var names = {zhou:"周敏",kang:"康建平",wu:"吴桐",mail:"夜航"};
+  S.msgs.push({who:who, name:names[who]||"系统", text:text, t:t||clockStr(), cls: who==="sys"?"sys":"other"});
+  S.unread = 1;
+  save();
+}
+
+function sendIM(){
+  var el = document.getElementById("imin");
+  if(!el) return;
+  var v = el.value.trim(); if(!v) return;
+  el.value = "";
+  S.msgs.push({who:S.imTab, name:"我", text:v, t:clockStr(), cls:"me"});
+  if(S.imTab==="mail"){
+    setTimeout(function(){ toast("发送失败：该用户已关闭站内信。"); }, 300);
+    renderApp(); save(); return;
+  }
+  if(S.imTab==="kang"){
+    setTimeout(function(){ toast("对方已离线，消息不会送达。"); }, 300);
+  } else if(S.imTab==="zhou"){
+    var reply = "先把单子处理完。有事明早说。";
+    if(v.indexOf("表")>=0) reply = "表的事不要问了。\n你只要告诉我是谁给他的。";
+    if(v.indexOf("林嘉")>=0) reply = "谁跟你说的这个名字？\n她早就离职了。";
+    if(v.indexOf("权限")>=0) reply = "规则我下午说过了。\n入职年份＋工号数字。";
+    setTimeout(function(){ pushIM("zhou", reply, clockStr()); renderApp(); }, 700);
+  } else {
+    setTimeout(function(){ pushIM("wu","我这边只负责站务，处置的事你问周姐。",clockStr()); renderApp(); }, 700);
+  }
+  save(); renderApp();
+}
+
+/* ============================================================
+   线索本
+   ============================================================ */
+function openNotebook(){
+  var h = '<div class="card"><h3><span>线索本.txt</span><span style="font-size:10px;color:#7a7350">自动记录 · '+S.notes.length+' 条</span></h3><div class="body">';
+  if(!S.notes.length) h += "（还没有记下什么。）";
+  for(var i=0;i<S.notes.length;i++){
+    h += '<b>'+(i+1)+'.</b> '+esc(S.notes[i])+'\n\n';
+  }
+  h += '</div><div class="ft"><button class="btn" onclick="closeNotebook()">关闭</button></div></div>';
+  var nb = document.getElementById("nb");
+  nb.innerHTML = h; nb.classList.remove("hide");
+}
+function closeNotebook(){ document.getElementById("nb").classList.add("hide"); }
+function openNotebookApp(){ openNotebook(); }
+
+/* ============================================================
+   提示
+   ============================================================ */
+function openHint(){
+  var lv = S.hints[S.stage]||0;
+  var arr = D.hints[Math.min(S.stage,7)] || D.hints[7];
+  var h = '<div class="hd2">值班提示 · 第 '+Math.min(S.stage,6)+' 张工单</div>';
+  h += '<div class="sm">提示会逐条展开，不会直接给答案。已经想到的话，就别点了。</div>';
+  h += '<div class="hintbox">';
+  for(var i=0;i<arr.length;i++){
+    if(i<lv) h += '<div style="margin-bottom:8px">· '+arr[i]+'</div>';
+    else h += '<div style="color:#b0b0b0;margin-bottom:8px">· （第 '+(i+1)+' 条提示，未展开）</div>';
+  }
+  h += '</div>';
+  window.__hintNext = function(){
+    S.hints[S.stage] = Math.min(arr.length, (S.hints[S.stage]||0)+1);
+    save(); closeModal(); openHint();
+  };
+  var btns = [];
+  if(lv < arr.length) btns.push({txt:(lv===0?"看第一条提示":"再看一条"), cls:"pri", fn:"(function(){var f=window.__hintNext;f();})()"});
+  btns.push({txt:"关闭", cls:"gho", fn:"closeModal()"});
+  modal("提示", h, btns);
+}
+
+/* ============================================================
+   最终抉择
+   ============================================================ */
+function askSource(){
+  window.__src = function(){
+    var el = document.getElementById("srcname");
+    var v = (el ? el.value : "").trim();
+    if(!v){ toast("请填写一个名字，或者填「不知道」。"); return; }
+    closeModal();
+    var low = v.toLowerCase();
+    if(v.indexOf("林嘉")>=0 || low.indexOf("a-07")>=0 || low==="a07" || low==="a-7"){
+      pushIM("zhou","……你从哪儿听到这个名字的。\n算了。当我没问。",clockStr());
+      addNote("我回复周敏：这份表是林嘉给的。她没有再问。");
+    } else if(v.indexOf("不知道")>=0 || v.indexOf("不清楚")>=0){
+      pushIM("zhou","不知道就写不知道。\n明早我替你回。",clockStr());
+      addNote("我回复周敏：不知道。");
+    } else {
+      pushIM("zhou","你确定？\n这个名字我会去核实。",clockStr());
+      addNote("我回复周敏：这份表是「"+v+"」给的。");
+    }
+    S.unread = 1; save(); renderApp();
+  };
+  modal("回复委托方", '委托方要求：说明《删帖记录.xls》的来源。<br><br>'+
+    '<span style="font-size:11px;color:#666">这张表最后一行写着「导出人 A-07」。<br>而 A-07 这个工号，上一位使用者是谁？</span>'+
+    '<input id="srcname" placeholder="填写姓名或工号，或填「不知道」" onkeydown="if(event.key===\'Enter\')doSrc()">',
+    [{txt:"稍后回复", cls:"gho", fn:"closeModal()"},
+     {txt:"提交回复", cls:"pri", fn:"doSrc()"}]);
+}
+function doSrc(){ var f=window.__src; if(f) f(); }
+
+function finalPanel(){
+  setT(340);
+  var opts = [];
+  opts.push({k:"restore", t:"把《如果这条也没了》从回收站恢复，置顶到茶座首页", need:S.ev.bin, needTxt:"需要回收站权限"});
+  opts.push({k:"leak", t:"把删帖记录、鉴定报告和日记，发给《潭州晚报》的记者", need:(S.ev.xls&&S.ev.diary), needTxt:"需要先看过删帖记录和林嘉的日记"});
+  opts.push({k:"timer", t:"用林嘉留下的程序，把帖子定在 05:00 自动发布", need:S.ev.exe, needTxt:"需要先打开「发帖.exe」"});
+  opts.push({k:"give", t:"把附件和账号交给周敏，换一个转正名额", need:true, needTxt:""});
+  opts.push({k:"clean", t:"执行沉底，把「7号楼」清干净，然后收工", need:true, needTxt:""});
+
+  var h = '<div class="hd2">04:40 · 值班日志</div>';
+  h += '<div class="sm" style="margin-bottom:10px">还有二十分钟交接。你在这一晚做的事，会写进这份日志里。<br>可以多选。</div>';
+  for(var i=0;i<opts.length;i++){
+    var o = opts[i];
+    var dis = !o.need;
+    h += '<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dotted #ddd;'+(dis?"opacity:.45":"cursor:pointer")+'">'+
+      '<input type="checkbox" style="margin-top:4px" '+(dis?"disabled":"")+' '+(S.finalSel[o.k]?"checked":"")+
+      ' onchange="toggleFinal(\''+o.k+'\',this.checked)">'+
+      '<span style="font-size:12px;line-height:1.7">'+o.t+(dis?'<br><span style="font-size:10px;color:#a0623a">（'+o.needTxt+'）</span>':'')+'</span></label>';
+  }
+  h += '<div class="sm" style="margin-top:10px">日志提交后不可修改。你不会有第二次机会。</div>';
+  modal("值班日志 · 交接前", h, [
+    {txt:"再想想", cls:"gho", fn:"closeModal()"},
+    {txt:"提交交接", cls:"pri", fn:"submitFinal()"}
+  ]);
+}
+
+function toggleFinal(k, v){ S.finalSel[k] = v; save(); }
+
+function submitFinal(){
+  var f = S.finalSel;
+  var restore = !!f.restore, leak = !!f.leak, timer = !!f.timer, give = !!f.give, clean = !!f.clean;
+  var evCount = (S.ev.photo?1:0)+(S.ev.bin?1:0)+(S.ev.xls?1:0)+(S.ev.rar?1:0)+(S.ev.diary?1:0)+(S.ev.report?1:0);
+
+  closeModal();
+  if(give){ showEnding("e3"); return; }
+  if(leak && evCount>=5 && (restore||timer)){ showEnding("e1"); return; }
+  if(restore || timer){ showEnding("e2"); return; }
+  showEnding("e4");
+}
+
+/* ============================================================
+   结局
+   ============================================================ */
+function showEnding(id){
+  var e = D.endings[id];
+  if(!e) return;
+  unlockEnding(id);
+  var h = '<div class="in"><div class="no">'+e.no+'　·　'+e.tag+'</div><h1>'+e.title+'</h1><div class="en">'+e.en+'</div>'+
+    '<div class="tx">'+esc(e.body).replace(/\n/g,"<br>")+'</div>'+
+    '<div class="ft"><button class="btn" onclick="backToDesk()">回到值班</button>'+
+    '<button class="btn" onclick="restart()">重新开始</button>'+
+    '<span class="col">已收集 '+UNLOCKED.length+' / 6</span></div></div>';
+  var el = document.getElementById("ending");
+  el.innerHTML = h; el.classList.remove("hide");
+  document.getElementById("winLayer").classList.add("hide");
+  save();
+}
+function backToDesk(){
+  document.getElementById("ending").classList.add("hide");
+  if(S.stage>=7){ S.view=""; document.getElementById("winLayer").classList.add("hide"); renderDesk(); }
+  else { openApp("wo"); }
+  save();
+}
+function restart(){
+  if(!confirm("重新开始？当前进度会丢失（已收集的结局会保留）。")) return;
+  localStorage.removeItem(SAVE_KEY);
+  location.reload();
+}
+
+/* ============================================================
+   开场 / 登录 / 启动
+   ============================================================ */
+var BOOT_LINES = [
+  "BlueWave BIOS v2.01  (C) 2003-2009 BlueWave Info Service",
+  "",
+  "CPU : Intel(R) Pentium(R) 4  2.80GHz",
+  "Memory Test : 524288K OK",
+  "",
+  "Detecting IDE drives ...",
+  "  Primary Master   : ST380021A  80GB",
+  "  Primary Slave    : None",
+  "  Secondary Master : HL-DT-ST CD-ROM",
+  "",
+  "Loading BlueOS kernel ...",
+  "Mounting /content ........ OK",
+  "Connecting to 10.12.7.1 .. OK",
+  "",
+  "BlueOS 2000 Professional",
+  "Copyright (C) 2003-2009 BlueWave Info Service",
+  "",
+  "正在启动 Windows ..."
+];
+
+function playBoot(){
+  var el = document.getElementById("boot");
+  el.classList.remove("hide");
+  el.innerHTML = "";
+  var i = 0;
+  function step(){
+    if(i>=BOOT_LINES.length){ setTimeout(showLogin, 420); return; }
+    var line = BOOT_LINES[i++];
+    var cls = line.indexOf("OK")>=0 ? "k" : (line.indexOf("BlueOS")>=0?"d":"");
+    el.innerHTML += '<div class="'+cls+'">'+esc(line)+'</div>';
+    el.scrollTop = el.scrollHeight;
+    setTimeout(step, line===""?60:(90+Math.random()*70));
+  }
+  step();
+}
+
+function showLogin(){
+  document.getElementById("boot").classList.add("hide");
+  var el = document.getElementById("login");
+  el.classList.remove("hide");
+  el.innerHTML =
+    '<div class="logo">蓝汛网络信息服务有限公司<small>BLUEWAVE INFO SERVICE · CONTENT DEPT.</small></div>'+
+    '<div class="box"><div class="hdr">登录 BlueOS</div><div class="bd">'+
+      '<div class="row"><label>工号</label><input value="A-07" readonly style="background:#f0eee2;color:#555"></div>'+
+      '<div class="row"><label>密码</label><input id="pwlogin" type="password" autocomplete="off" onkeydown="if(event.key===\'Enter\')tryLogin()"></div>'+
+      '<div class="err" id="loginErr"></div>'+
+      '<div class="ft"><button class="btn pri" onclick="tryLogin()">确定</button></div>'+
+      '<div class="tip">值班终端 07　·　本期夜班仅一人<br>登录即表示你已阅读《夜班交接须知》</div>'+
+    '</div></div>'+
+    '<div class="sticky">新来的：<br><b>密码：lx2010</b>（今年）<br>登进去自己改，别用生日。<br><span style="float:right">——K</span></div>';
+  setTimeout(function(){ var p=document.getElementById("pwlogin"); if(p) p.focus(); }, 200);
+}
+
+var loginTry = 0;
+function tryLogin(){
+  var el = document.getElementById("pwlogin");
+  var v = el ? el.value.trim().toLowerCase() : "";
+  if(v==="lx2010"){
+    document.getElementById("login").classList.add("hide");
+    enterDesk();
+  } else {
+    loginTry++;
+    var err = document.getElementById("loginErr");
+    err.textContent = loginTry>=2 ? "密码错误。提示：便签上写着，lx + 今年年份。" : "密码错误。";
+  }
+}
+
+function enterDesk(){
+  document.getElementById("desk").classList.remove("hide");
+  document.getElementById("bar").classList.remove("hide");
+  setT(S.t);
+  renderDesk();
+  if(!S.booted){
+    S.booted = 1;
+    pushIM("zhou","小陈，我周敏。今晚你一个人，六张单子，做完就下班。","23:05");
+    pushIM("zhou","记住两件事：一，别改密码。二，别点上报。","23:06");
+    pushIM("kang","新来的吧。桌面上那份交接须知，你自己看。","12-31 23:41");
+    pushIM("kang","我干了九个月，删了四千多条。","12-31 23:44");
+    pushIM("kang","有件事我一直没敢跟周姐说。回收站里有一条，是我删错的。\n删完我才看见标题——《给下一个上夜班的人》。","12-31 23:47");
+    pushIM("kang","我没敢恢复。\n你要是看见了，替我说声对不起。","12-31 23:52");
+    pushIM("sys","康建平 已离线（最后上线 2009-12-31 23:58）","12-31 23:58");
+    pushIM("wu","夜班好，站务那边有事打我分机 803。","23:08");
+    setTimeout(function(){ toast("工单系统：1 张新工单待处理。"); }, 900);
+    S.unread = 1;
+    save();
+  }
+}
+
+/* 开始菜单 */
+function openStartMenu(){
+  var h = '<div class="hd2">BlueOS 2000</div>'+
+    '<div style="font-size:11.5px;line-height:2.1;color:#444">登录账号：A-07　·　内容部<br>终端：BW-NIGHT-07</div>'+
+    '<div style="height:1px;background:#ddd;margin:8px 0"></div>'+
+    '<div style="font-size:12px;line-height:2.4">'+
+    '<span style="cursor:pointer;color:#0b3f8f" onclick="closeModal();openNotebook()">查看线索本</span><br>'+
+    '<span style="cursor:pointer;color:#0b3f8f" onclick="closeModal();openHint()">查看提示</span><br>'+
+    (S.stage>=7?'<span style="cursor:pointer;color:#8a6a10" onclick="closeModal();finalPanel()">值班日志（交接）</span><br>':'')+
+    '<span style="cursor:pointer;color:#0b3f8f" onclick="closeModal();closeApp()">显示桌面</span>'+
+    '</div>'+
+    '<div style="height:1px;background:#ddd;margin:8px 0"></div>'+
+    '<div style="font-size:12px;color:#8a3a2a;cursor:pointer" onclick="askShutdown()">关机…</div>';
+  modal("开始", h, [{txt:"关闭", cls:"gho", fn:"closeModal()"}]);
+}
+
+function askShutdown(){
+  confirmBox("关闭 Windows", "确定要现在关机吗？<br><br><span style='font-size:11px;color:#666'>未处理的工单会一直挂在系统里。</span>", "关机", function(){
+    showEnding("e6");
+  }, "dan");
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+function applySave(o){
+  var base = newState();
+  for(var k in base){ if(!(k in o)) o[k]=base[k]; }
+  return o;
+}
+
+function initStart(){
+  loadUnlocked();
+  S = newState();
+  var sv = loadSave();
+  var btn = document.getElementById("startBtn");
+  var col = document.getElementById("startCol");
+  col.textContent = "已收集结局 " + UNLOCKED.length + " / 6";
+  if(sv){
+    btn.textContent = "继 续 值 班";
+    var extra = document.createElement("div");
+    extra.style.cssText = "margin-top:14px;font-size:11px;color:#4f6b7c;letter-spacing:1px";
+    extra.innerHTML = '<span style="cursor:pointer;text-decoration:underline" onclick="restart()">重新开始</span>';
+    btn.parentNode.insertBefore(extra, col);
+  }
+  btn.onclick = function(){
+    document.getElementById("start").classList.add("hide");
+    if(sv){
+      S = applySave(sv);
+      document.getElementById("bar").classList.remove("hide");
+      document.getElementById("desk").classList.remove("hide");
+      setT(S.t); renderDesk(); startWatch();
+      if(S.view && S.view!=="desk" && S.view!==""){ renderApp(); document.getElementById("winLayer").classList.remove("hide"); }
+      if(S.stage>=7){ setTimeout(finalPanel, 500); }
+    } else {
+      S.started = true; save();
+      playBoot(); startWatch();
+    }
+  };
+  document.getElementById("startBtn2").onclick = openStartMenu;
+  document.getElementById("hintBtn").onclick = openHint;
+  document.getElementById("startBtn2").textContent = "开始";
+}
+
+document.addEventListener("DOMContentLoaded", initStart);
+</script>
+</body>
+</html>
